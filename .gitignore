@@ -9,3 +9,4 @@
 data/
 ids/
 manuscript/out/
+__pycache__/
