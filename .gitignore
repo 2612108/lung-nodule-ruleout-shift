@@ -1,0 +1,11 @@
+*.csv
+*.npy
+*.npz
+*.pt
+*.pth
+*.nii*
+*.dcm
+*.pdf
+data/
+ids/
+manuscript/out/
