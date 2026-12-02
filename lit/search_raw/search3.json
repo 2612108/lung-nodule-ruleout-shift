@@ -1,0 +1,928 @@
+[
+ {
+  "family": "A",
+  "engine": "pubmed",
+  "query": "conformal[tiab] AND (LIDC[tiab] OR NLST[tiab] OR Sybil[tiab] OR \"Lung-RADS\"[tiab])",
+  "count": 1,
+  "records": [
+   {
+    "id": "PMID:33221055",
+    "title": "Reproducible and Interpretable Spiculation Quantification for Lung Cancer Screening.",
+    "year": "2021",
+    "venue": "Comput Methods Programs Biomed",
+    "doi": "10.1016/j.cmpb.2020.105839"
+   }
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "family": "A",
+  "engine": "pubmed",
+  "query": "(conformal[tiab] OR \"coverage guarantee\"[tiab]) AND (nodule*[tiab]) AND (malignan*[tiab])",
+  "count": 4,
+  "records": [
+   {
+    "id": "PMID:43116042",
+    "title": "Radiotherapy for Local Control of Cutaneous Extramedullary Disease in Multiple Myeloma: A Case Report.",
+    "year": "2026",
+    "venue": "Cureus",
+    "doi": "10.7759/cureus.120519"
+   },
+   {
+    "id": "PMID:34552828",
+    "title": "Successful Treatment of Malignant Priapism by Radiotherapy: Report of a Case, Review of the Literature, and Treatment Recommendations.",
+    "year": "2021",
+    "venue": "Cureus",
+    "doi": "10.7759/cureus.17287"
+   },
+   {
+    "id": "PMID:33221055",
+    "title": "Reproducible and Interpretable Spiculation Quantification for Lung Cancer Screening.",
+    "year": "2021",
+    "venue": "Comput Methods Programs Biomed",
+    "doi": "10.1016/j.cmpb.2020.105839"
+   },
+   {
+    "id": "PMID:15777509",
+    "title": "[Clinical value of PET/CT for the diagnosis and management of lung nodules].",
+    "year": "2004",
+    "venue": "Zhonghua Zhong Liu Za Zhi",
+    "doi": ""
+   }
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "family": "A",
+  "engine": "europepmc",
+  "query": "\"Mondrian\" AND (\"nodule\" OR \"lung cancer\")",
+  "count": 15,
+  "records": [
+   {
+    "id": "MED:42564821",
+    "title": "Immunological biomarkers for precision stereotactic body radiation therapy in early-stage non-small cell lung cancer: a systematic review.",
+    "year": "2026",
+    "venue": "EClinicalMedicine",
+    "doi": "10.1016/j.eclinm.2026.104095"
+   },
+   {
+    "id": "MED:38102575",
+    "title": "Multi-omics integrative modelling for stereotactic body radiotherapy in early-stage non-small cell lung cancer: clinical trial protocol of the MONDRIAN study.",
+    "year": "2023",
+    "venue": "BMC Cancer",
+    "doi": "10.1186/s12885-023-11701-9"
+   },
+   {
+    "id": "MED:41428013",
+    "title": "Personalised medicine through AI-enhanced integration of diagnostic imaging and radiation therapy.",
+    "year": "2025",
+    "venue": "Eur Radiol Exp",
+    "doi": "10.1186/s41747-025-00664-0"
+   },
+   {
+    "id": "MED:40066074",
+    "title": "Reliable machine learning models in genomic medicine using conformal prediction.",
+    "year": "2025",
+    "venue": "Front Bioinform",
+    "doi": "10.3389/fbinf.2025.1507448"
+   },
+   {
+    "id": "MED:39902124",
+    "title": "Innovative applications and future trends of multiparametric PET in the assessment of immunotherapy efficacy.",
+    "year": "2024",
+    "venue": "Front Oncol",
+    "doi": "10.3389/fonc.2024.1530507"
+   },
+   {
+    "id": "MED:35898853",
+    "title": "Conformal Prediction in Clinical Medical Sciences.",
+    "year": "2022",
+    "venue": "J Healthc Inform Res",
+    "doi": "10.1007/s41666-021-00113-8"
+   },
+   {
+    "id": "MED:39682108",
+    "title": "Circulating Tumor DNA in Early and Metastatic Breast Cance-Current Role and What Is Coming Next.",
+    "year": "2024",
+    "venue": "Cancers (Basel)",
+    "doi": "10.3390/cancers16233919"
+   },
+   {
+    "id": "MED:33265463",
+    "title": "An Efficient Big Data Anonymization Algorithm Based on Chaos and Perturbation Techniques.",
+    "year": "2018",
+    "venue": "Entropy (Basel)",
+    "doi": "10.3390/e20050373"
+   },
+   {
+    "id": "MED:40061474",
+    "title": "Advanced applications in chronic disease monitoring using IoT mobile sensing device data, machine learning algorithms and frame theory: a systematic review.",
+    "year": "2025",
+    "venue": "Front Public Health",
+    "doi": "10.3389/fpubh.2025.1510456"
+   },
+   {
+    "id": "MED:40027149",
+    "title": "Liquid biopsy into the clinics: Current evidence and future perspectives.",
+    "year": "2024",
+    "venue": "J Liq Biopsy",
+    "doi": "10.1016/j.jlb.2024.100146"
+   },
+   {
+    "id": "MED:29407794",
+    "title": "A critical review of assays for hazardous components of air pollution.",
+    "year": "2018",
+    "venue": "Free Radic Biol Med",
+    "doi": "10.1016/j.freeradbiomed.2018.01.030"
+   },
+   {
+    "id": "MED:32429499",
+    "title": "Recent Applications of Advanced Atomic Force Microscopy in Polymer Science: A Review.",
+    "year": "2020",
+    "venue": "Polymers (Basel)",
+    "doi": "10.3390/polym12051142"
+   },
+   {
+    "id": "MED:30080437",
+    "title": "JQ1 affects BRD2-dependent and independent transcription regulation without disrupting H4-hyperacetylated chromatin states.",
+    "year": "2018",
+    "venue": "Epigenetics",
+    "doi": "10.1080/15592294.2018.1469891"
+   },
+   {
+    "id": "MED:33219226",
+    "title": "Enhancer remodeling promotes tumor-initiating activity in NRF2-activated non-small cell lung cancers.",
+    "year": "2020",
+    "venue": "Nat Commun",
+    "doi": "10.1038/s41467-020-19593-0"
+   },
+   {
+    "id": "PMC:PMC1314094",
+    "title": "The Back Pages",
+    "year": "2001",
+    "venue": "Br J Gen Pract",
+    "doi": ""
+   }
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "family": "A",
+  "engine": "europepmc",
+  "query": "\"conformal\" AND (\"Sybil\" OR \"Lung-RADS\" OR \"LIDC-IDRI\")",
+  "count": 20,
+  "records": [
+   {
+    "id": "MED:37833636",
+    "title": "Semantic characteristic grading of pulmonary nodules based on deep neural networks.",
+    "year": "2023",
+    "venue": "BMC Med Imaging",
+    "doi": "10.1186/s12880-023-01112-4"
+   },
+   {
+    "id": "MED:33221055",
+    "title": "Reproducible and Interpretable Spiculation Quantification for Lung Cancer Screening.",
+    "year": "2021",
+    "venue": "Comput Methods Programs Biomed",
+    "doi": "10.1016/j.cmpb.2020.105839"
+   },
+   {
+    "id": "MED:42583877",
+    "title": "The American Cancer Society National Lung Cancer Roundtable strategic plan: Opportunities in advanced imaging across the lung cancer care continuum.",
+    "year": "2026",
+    "venue": "Cancer",
+    "doi": "10.1002/cncr.70516"
+   },
+   {
+    "id": "MED:42882276",
+    "title": "Machine Learning and Deep Learning for Early Disease Detection Across Modalities: A Comprehensive Review of Methods, Applications, and Clinical Translation.",
+    "year": "2026",
+    "venue": "Diagnostics (Basel)",
+    "doi": "10.3390/diagnostics16193121"
+   },
+   {
+    "id": "MED:36712144",
+    "title": "Deep Quantile Regression for Uncertainty Estimation in Unsupervised and Supervised Lesion Detection.",
+    "year": "2022",
+    "venue": "J Mach Learn Biomed Imaging",
+    "doi": "10.59275/j.melba.2022-6751"
+   },
+   {
+    "id": "MED:42713910",
+    "title": "Early stage nonsmall cell lung cancer: Toward a risk-adaptive paradigm in the era of biologic precision.",
+    "year": "2026",
+    "venue": "CA Cancer J Clin",
+    "doi": "10.3322/caac.70100"
+   },
+   {
+    "id": "MED:41153814",
+    "title": "The Effectiveness of SBRT for Solitary or Synchronous Multiple Pulmonary Nodules Suspicious of Early-Stage Lung Cancer Without Pathological Confirmation.",
+    "year": "2025",
+    "venue": "Biomedicines",
+    "doi": "10.3390/biomedicines13102534"
+   },
+   {
+    "id": "MED:35663175",
+    "title": "Multidisciplinary Management of Resectable Early-Stage Non-Small Cell Lung Cancer.",
+    "year": "2022",
+    "venue": "J Adv Pract Oncol",
+    "doi": "10.6004/jadpro.2022.13.3.25"
+   },
+   {
+    "id": "MED:41682430",
+    "title": "A Review of Wireless Charging Solutions for FANETs in IoT-Enabled Smart Environments.",
+    "year": "2026",
+    "venue": "Sensors (Basel)",
+    "doi": "10.3390/s26030912"
+   },
+   {
+    "id": "MED:39164453",
+    "title": "Lesion Classification by Model-Based Feature Extraction: A Differential Affine Invariant Model of Soft Tissue Elasticity in CT Images.",
+    "year": "2025",
+    "venue": "J Imaging Inform Med",
+    "doi": "10.1007/s10278-024-01178-8"
+   },
+   {
+    "id": "MED:41437380",
+    "title": "Applications of artificial intelligence in non-small cell lung cancer: from precision diagnosis to personalized prognosis and therapy.",
+    "year": "2025",
+    "venue": "J Transl Med",
+    "doi": "10.1186/s12967-025-07591-z"
+   },
+   {
+    "id": "MED:32895514",
+    "title": "Gelling hypotonic polymer solution for extended topical drug delivery to the eye.",
+    "year": "2020",
+    "venue": "Nat Biomed Eng",
+    "doi": "10.1038/s41551-020-00606-8"
+   },
+   {
+    "id": "MED:29697204",
+    "title": "Image-based management of empiric lung stereotactic body radiotherapy (SBRT) without biopsy: Predictors from a 10-year single institution experience.",
+    "year": "2018",
+    "venue": "Thorac Cancer",
+    "doi": "10.1111/1759-7714.12635"
+   },
+   {
+    "id": "MED:35342935",
+    "title": "White paper: Oncofertility in pediatric patients with Wilms tumor.",
+    "year": "2022",
+    "venue": "Int J Cancer",
+    "doi": "10.1002/ijc.34006"
+   },
+   {
+    "id": "MED:31511074",
+    "title": "The Proceedings of the 19th International Cancer Imaging Society Meeting and Annual Teaching Course : Verona, Italy. 7 - 9 October 2019.",
+    "year": "2019",
+    "venue": "Cancer Imaging",
+    "doi": "10.1186/s40644-019-0244-2"
+   },
+   {
+    "id": "PMC:PMC5056490",
+    "title": "Proceedings of the International Cancer Imaging Society (ICIS) 16th Annual Teaching Course : Glasgow, UK. 3\u20135 October 2016",
+    "year": "2016",
+    "venue": "Cancer Imaging",
+    "doi": ""
+   },
+   {
+    "id": "MED:36585546",
+    "title": "ECR 2022 Book of Abstracts.",
+    "year": "2022",
+    "venue": "Insights Imaging",
+    "doi": "10.1186/s13244-022-01337-x"
+   },
+   {
+    "id": "MED:32377971",
+    "title": "ECR 2020 Book of Abstracts : Vienna, Austria. 15 March 2020.",
+    "year": "2020",
+    "venue": "Insights Imaging",
+    "doi": "10.1186/s13244-020-00851-0"
+   },
+   {
+    "id": "MED:29450851",
+    "title": "ECR 2018 - BOOK OF ABSTRACTS.",
+    "year": "2018",
+    "venue": "Insights Imaging",
+    "doi": "10.1007/s13244-018-0603-8"
+   },
+   {
+    "id": "MED:28211023",
+    "title": "ECR 2017 - BOOK OF ABSTRACTS.",
+    "year": "2017",
+    "venue": "Insights Imaging",
+    "doi": "10.1007/s13244-017-0546-5"
+   }
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "family": "A",
+  "engine": "arxiv",
+  "query": "abs:conformal AND (abs:CT OR abs:\"computed tomography\") AND abs:cancer",
+  "count": 6,
+  "records": [
+   {
+    "id": "arXiv:2310.14897v3",
+    "title": "AI-Generated Annotations Dataset for Diverse Cancer Radiology Collections in NCI Image Data Commons",
+    "year": "2023",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2111.08681v1",
+    "title": "Proton radiographs using position-sensitive silicon detectors and high-resolution scintillators",
+    "year": "2021",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2102.10919v1",
+    "title": "Interpretative Computer-aided Lung Cancer Diagnosis: from Radiology Analysis to Malignancy Evaluation",
+    "year": "2021",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:1805.06651v1",
+    "title": "Dose Verification of Volumetric Modulated Arc Therapy using One and Two Dimensional Dosimeters",
+    "year": "2018",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2506.04467v2",
+    "title": "Generalizable dose denoising using diffusion transformer framework for pencil beam scanning proton therapy",
+    "year": "2025",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2309.07332v1",
+    "title": "Reliability-based cleaning of noisy training labels with inductive conformal prediction in multi-modal biomedical data mining",
+    "year": "2023",
+    "venue": "arXiv",
+    "doi": ""
+   }
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "family": "C",
+  "engine": "arxiv",
+  "query": "(abs:recalibration OR abs:\"prior shift\" OR abs:\"label shift\") AND (abs:\"lung cancer\" OR abs:nodule OR abs:screening)",
+  "count": 35,
+  "records": [
+   {
+    "id": "arXiv:2506.00379v1",
+    "title": "Label-shift robust federated feature screening for high-dimensional classification",
+    "year": "2025",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2604.03499v3",
+    "title": "Marking-Aware Sequential VaR Recalibration for Standardized Option Books",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2607.12075v3",
+    "title": "Calibrated selective prediction using deep ensembles for thyroid nodule ultrasound classification under dataset shift",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2610.28288v1",
+    "title": "Improved automatic speech-based cognitive assessment using neuropsychologically calibrated diagnostic labels",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2310.04997v1",
+    "title": "Unmasking Biases and Navigating Pitfalls in the Ophthalmic Artificial Intelligence Lifecycle: A Review",
+    "year": "2023",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2307.15282v1",
+    "title": "AC-Norm: Effective Tuning for Medical Image Analysis via Affine Collaborative Normalization",
+    "year": "2023",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2608.30889v1",
+    "title": "Safety Screening for Voltage Control in Active Distribution Grids via Distributionally Robust Conformal Screening",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2312.15971v1",
+    "title": "Graph Context Transformation Learning for Progressive Correspondence Pruning",
+    "year": "2023",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2603.11384v1",
+    "title": "Ghost Framing Theory: Exploring the role of generative AI in new venture rhetorical legitimation",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2512.14814v1",
+    "title": "Constraining Fifth Forces using the Local Distance Ladder: Implications for the Hubble Tension",
+    "year": "2025",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2610.05818v2",
+    "title": "What the Guard Misses, the Robot Executes: Implied Harm in VLA Instructions",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2410.08570v1",
+    "title": "Predictive Tree-based Virtual Keyboard for Improved Gaze Typing",
+    "year": "2024",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2611.29583v1",
+    "title": "Feed-Forward Dimension Control for High-Dimensional Quantum Key Distribution over Time-Varying Airborne Free-Space Links",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2302.02595v1",
+    "title": "Clarifying Trust of Materials Property Predictions using Neural Networks with Distribution-Specific Uncertainty Quantification",
+    "year": "2023",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2607.11607v2",
+    "title": "When Can Learned Uncertainty Be Trusted? An Audit of Distributional Reinforcement Learning",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2105.10925v1",
+    "title": "COTR: Convolution in Transformer Network for End to End Polyp Detection",
+    "year": "2021",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2610.08501v1",
+    "title": "Language-model ratings of depression reflect the rater more than the patient",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:1511.04285v2",
+    "title": "Kilombo: a Kilobot simulator to enable effective research in swarm robotics",
+    "year": "2015",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2611.41832v1",
+    "title": "Phantom crossing and cosmological constraints in a Hu-Sawicki-inspired f(Q) model",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2611.35265v1",
+    "title": "From Confidence Scores to Decision Consequences: A Decision-Theoretic Approach to Communicating Uncertainty for Atrial-Fibrillation Detection",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2607.19442v1",
+    "title": "Unlearning as Distribution Restoration: A Controlled Counterfactual Study, a Validated Selective Screen, and the Limits of Oracle-Free Certification",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2606.10154v1",
+    "title": "Quality Is Not a Safety Proxy Under Quantization",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:1408.1084v1",
+    "title": "Nonlinear structure formation in Nonlocal Gravity",
+    "year": "2014",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2609.24052v1",
+    "title": "Calibrated Decisions at Scale: Converting Police Crash Narratives into Probabilistic Crash Variables with a System One Model (Jev)",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2609.18239v2",
+    "title": "Unified Response Geometry for Structured Pruning",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2506.15560v3",
+    "title": "RaCalNet: Radar Calibration Network for Sparse-Supervised Metric Depth Estimation",
+    "year": "2025",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2607.13798v1",
+    "title": "Persona Migration and Expectation Recalibration in Generative AI Adoption: A Longitudinal Study at a State Department of Transportation",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2611.27015v2",
+    "title": "Ruby: State-of-the-Art Potency Prediction across Discovery Regimes Using Learned Structural Representations",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2611.04924v1",
+    "title": "The Nonlinear Physics and Statistical Field Theory of Twilight Clouds: Hovering Dynamics and Dynamic Inertia Emergence",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2610.22611v1",
+    "title": "Zeta potential of magnetic-field-controlled silver nanoparticles",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2207.11020v1",
+    "title": "Open video data sharing in developmental and behavioural science",
+    "year": "2022",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2611.16315v1",
+    "title": "Shared Item-Level Error Limits the Aggregation of Small Language Models in Fermi Estimation",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2611.06597v1",
+    "title": "A trust layer for fast pedestal-stability surrogates: calibrated error bars, out-of-distribution alarms and few-shot recalibration",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2604.17359v2",
+    "title": "Plausible Patients, Impossible Populations: Auditing Epidemiological Fidelity in Large Language Model Mental Health Simulations",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2611.08396v1",
+    "title": "Recalibration-Aware Optimization of ZEFOZ Operating Points in $^{167}\\mathrm{Er}^{3+}:\\mathrm{Y}_2\\mathrm{SiO}_5$ for Quantum Memories",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   }
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "family": "D",
+  "engine": "europepmc",
+  "query": "(\"negative predictive value\" OR \"rule-out\") AND (\"LUNA25\" OR \"Sybil\" OR \"LCP-CNN\") AND \"threshold\"",
+  "count": 116,
+  "records": [
+   {
+    "id": "MED:42783832",
+    "title": "Fusion of Radiomics and Gated Graph Attention Network for Pulmonary Nodule Malignancy Classification.",
+    "year": "2026",
+    "venue": "J Imaging",
+    "doi": "10.3390/jimaging12090408"
+   },
+   {
+    "id": "MED:41564843",
+    "title": "Performance validation of a closed loop fully automated AI model for lung nodule stratification in screening cases.",
+    "year": "2026",
+    "venue": "Respir Investig",
+    "doi": "10.1016/j.resinv.2026.101373"
+   },
+   {
+    "id": "PMC:PMC13298161",
+    "title": "Biomarkers for Lung Nodule Risk Stratification: Are We There Yet?",
+    "year": "2026",
+    "venue": "Diagnostics (Basel)",
+    "doi": ""
+   },
+   {
+    "id": "MED:39747589",
+    "title": "Malignancy risk stratification for pulmonary nodules: comparing a deep learning approach to multiparametric statistical models in different disease groups.",
+    "year": "2025",
+    "venue": "Eur Radiol",
+    "doi": "10.1007/s00330-024-11256-8"
+   },
+   {
+    "id": "MED:42869881",
+    "title": "Pulmonary nodules: classification, biomarkers, signaling pathways, diseases, early diagnosis and management.",
+    "year": "2026",
+    "venue": "Signal Transduct Target Ther",
+    "doi": "10.1038/s41392-026-03103-7"
+   },
+   {
+    "id": "MED:42979201",
+    "title": "Optimizing Preexposure Prophylaxis Adherence: Evaluating Point-of-Care Urine Tenofovir Testing and Tailored Counseling Among Young South African Women.",
+    "year": "2026",
+    "venue": "Open Forum Infect Dis",
+    "doi": "10.1093/ofid/ofag612"
+   },
+   {
+    "id": "MED:42444935",
+    "title": "Recent advances in artificial intelligence across interventional pulmonology: a narrative review.",
+    "year": "2026",
+    "venue": "J Thorac Dis",
+    "doi": "10.21037/jtd-2026-1-0204"
+   },
+   {
+    "id": "MED:40361426",
+    "title": "Lung Cancer Risk Prediction in Patients with Persistent Pulmonary Nodules Using the Brock Model and Sybil Model.",
+    "year": "2025",
+    "venue": "Cancers (Basel)",
+    "doi": "10.3390/cancers17091499"
+   },
+   {
+    "id": "MED:43026737",
+    "title": "Clinical Artificial Intelligence in Non-Small Cell Lung Cancer: From Early Detection and Computational Pathology to Precision Oncology.",
+    "year": "2026",
+    "venue": "Cancers (Basel)",
+    "doi": "10.3390/cancers18213415"
+   },
+   {
+    "id": "MED:39887699",
+    "title": "Screening for Metabolic Dysfunction-Associated Steatotic Liver Disease-Related Advanced Fibrosis in Diabetology: A Prospective Multicenter Study.",
+    "year": "2025",
+    "venue": "Diabetes Care",
+    "doi": "10.2337/dc24-2075"
+   },
+   {
+    "id": "MED:40950900",
+    "title": "Biomarkers for the diagnosis of indeterminate pulmonary nodules: are we there yet?",
+    "year": "2025",
+    "venue": "J Thorac Dis",
+    "doi": "10.21037/jtd-2024-2010"
+   },
+   {
+    "id": "MED:37870625",
+    "title": "Influence of CT dose reduction on AI-driven malignancy estimation of incidental pulmonary nodules.",
+    "year": "2024",
+    "venue": "Eur Radiol",
+    "doi": "10.1007/s00330-023-10348-1"
+   },
+   {
+    "id": "MED:38427470",
+    "title": "Radiomics and artificial intelligence for risk stratification of pulmonary nodules: Ready for primetime?",
+    "year": "2025",
+    "venue": "Cancer Biomark",
+    "doi": "10.3233/cbm-230360"
+   },
+   {
+    "id": "MED:42049932",
+    "title": "BLEND blockchain and federated learning enabled data sharing network.",
+    "year": "2026",
+    "venue": "Sci Rep",
+    "doi": "10.1038/s41598-026-49544-6"
+   },
+   {
+    "id": "MED:42318386",
+    "title": "Comparison of three commercial AI tools for detection and malignancy assessment of incidental lung nodules.",
+    "year": "2026",
+    "venue": "Front Med (Lausanne)",
+    "doi": "10.3389/fmed.2026.1806511"
+   },
+   {
+    "id": "MED:38176863",
+    "title": "Determining the impact of an artificial intelligence tool on the management of pulmonary nodules detected incidentally on CT (DOLCE) study protocol: a prospective, non-interventional multicentre UK study.",
+    "year": "2024",
+    "venue": "BMJ Open",
+    "doi": "10.1136/bmjopen-2023-077747"
+   },
+   {
+    "id": "MED:42755901",
+    "title": "MRI radiomics-based predictive modeling for risk stratification and prognostication in oral tongue carcinoma.",
+    "year": "2026",
+    "venue": "Front Oncol",
+    "doi": "10.3389/fonc.2026.1901400"
+   },
+   {
+    "id": "MED:32326730",
+    "title": "Assessing the Accuracy of a Deep Learning Method to Risk Stratify Indeterminate Pulmonary Nodules.",
+    "year": "2020",
+    "venue": "Am J Respir Crit Care Med",
+    "doi": "10.1164/rccm.201903-0505oc"
+   },
+   {
+    "id": "MED:40957611",
+    "title": "Updates in Lung Cancer Screening: A Decade of Evidence.",
+    "year": "2025",
+    "venue": "Semin Respir Crit Care Med",
+    "doi": "10.1055/a-2701-9312"
+   },
+   {
+    "id": "MED:36087795",
+    "title": "Diagnostic Accuracy of a Convolutional Neural Network Assessment of Solitary Pulmonary Nodules Compared With PET With CT Imaging and Dynamic Contrast-Enhanced CT Imaging Using Unenhanced and Contrast-Enhanced CT Imaging.",
+    "year": "2023",
+    "venue": "Chest",
+    "doi": "10.1016/j.chest.2022.08.2227"
+   },
+   {
+    "id": "MED:37244587",
+    "title": "Update on Biomarkers for the Stratification of Indeterminate Pulmonary Nodules.",
+    "year": "2023",
+    "venue": "Chest",
+    "doi": "10.1016/j.chest.2023.05.025"
+   },
+   {
+    "id": "MED:41034308",
+    "title": "A hybrid deep learning model for detection and mitigation of DDoS attacks in VANETs.",
+    "year": "2025",
+    "venue": "Sci Rep",
+    "doi": "10.1038/s41598-025-15215-1"
+   },
+   {
+    "id": "MED:32139611",
+    "title": "External validation of a convolutional neural network artificial intelligence tool to predict malignancy in pulmonary nodules.",
+    "year": "2020",
+    "venue": "Thorax",
+    "doi": "10.1136/thoraxjnl-2019-214104"
+   },
+   {
+    "id": "MED:39958220",
+    "title": "Deep learning-based lung cancer risk assessment using chest computed tomography images without pulmonary nodules \u22658 mm.",
+    "year": "2025",
+    "venue": "Transl Lung Cancer Res",
+    "doi": "10.21037/tlcr-24-882"
+   },
+   {
+    "id": "MED:42260372",
+    "title": "Development and internal validation of a clinical nomogram incorporating quantitative CT features for predicting malignancy in pulmonary nodules\u2009\u2264\u20093\u00a0cm.",
+    "year": "2026",
+    "venue": "BMC Med Imaging",
+    "doi": "10.1186/s12880-026-02490-1"
+   },
+   {
+    "id": "MED:42739988",
+    "title": "Two-Tier Anomaly Detection for V2I Alerting on IoT Vehicle Counts: A Kuwait Corridor Benchmark.",
+    "year": "2026",
+    "venue": "Sensors (Basel)",
+    "doi": "10.3390/s26175368"
+   },
+   {
+    "id": "MED:39815016",
+    "title": "Physical activity and quality of life among breast cancer survivors: Pink SWAN.",
+    "year": "2025",
+    "venue": "Support Care Cancer",
+    "doi": "10.1007/s00520-025-09156-8"
+   },
+   {
+    "id": "MED:35832457",
+    "title": "A narrative review of deep learning applications in lung cancer research: from screening to prognostication.",
+    "year": "2022",
+    "venue": "Transl Lung Cancer Res",
+    "doi": "10.21037/tlcr-21-1012"
+   },
+   {
+    "id": "MED:42864862",
+    "title": "Potential to improve early detection of lung cancer through expansion of focused and opportunistic screening approaches: a scoping review focusing on potential expansion of screening risk factors and adoption of artificial intelligence models.",
+    "year": "2026",
+    "venue": "Lung Cancer Manag",
+    "doi": "10.1080/17581966.2026.2743569"
+   },
+   {
+    "id": "MED:41310012",
+    "title": "Efficient lightweight privacy data anomaly detection solution with robust aggregation.",
+    "year": "2025",
+    "venue": "Sci Rep",
+    "doi": "10.1038/s41598-025-30180-5"
+   },
+   {
+    "id": "PPR:PPR756874",
+    "title": "A rapid review exploring the effectiveness of artificial intelligence for cancer diagnosis",
+    "year": "2023",
+    "venue": "medRxiv",
+    "doi": "10.1101/2023.11.09.23298257"
+   },
+   {
+    "id": "MED:32642255",
+    "title": "Noninvasive biomarkers for lung cancer diagnosis, where do we stand?",
+    "year": "2020",
+    "venue": "J Thorac Dis",
+    "doi": "10.21037/jtd-2019-ndt-10"
+   },
+   {
+    "id": "MED:38302883",
+    "title": "A methodical exploration of imaging modalities from dataset to detection through machine learning paradigms in prominent lung disease diagnosis: a review.",
+    "year": "2024",
+    "venue": "BMC Med Imaging",
+    "doi": "10.1186/s12880-024-01192-w"
+   },
+   {
+    "id": "MED:42313830",
+    "title": "Optimized feature selection and zero-parameter channel attention BiLSTM for RPL-attack classification in IoT networks.",
+    "year": "2026",
+    "venue": "PLoS One",
+    "doi": "10.1371/journal.pone.0350844"
+   },
+   {
+    "id": "MED:33884495",
+    "title": "FMRI-based prediction of naltrexone response in alcohol use disorder: a replication study.",
+    "year": "2021",
+    "venue": "Eur Arch Psychiatry Clin Neurosci",
+    "doi": "10.1007/s00406-021-01259-7"
+   },
+   {
+    "id": "MED:35271043",
+    "title": "An Efficient Dynamic Solution for the Detection and Prevention of Black Hole Attack in VANETs.",
+    "year": "2022",
+    "venue": "Sensors (Basel)",
+    "doi": "10.3390/s22051897"
+   },
+   {
+    "id": "MED:42230779",
+    "title": "Blockchain-enabled secure authentication and privacy-preserving information sharing in VANETs using adaptive echo state networks and dual trapdoor homomorphic encryption.",
+    "year": "2026",
+    "venue": "Sci Rep",
+    "doi": "10.1038/s41598-026-49125-7"
+   },
+   {
+    "id": "MED:33501222",
+    "title": "Blockchain Technology Secures Robot Swarms: A Comparison of Consensus Protocols and Their Resilience to Byzantine Robots.",
+    "year": "2020",
+    "venue": "Front Robot AI",
+    "doi": "10.3389/frobt.2020.00054"
+   },
+   {
+    "id": "PMC:PMC13323440",
+    "title": "ECR 2026 Book of Abstracts",
+    "year": "2026",
+    "venue": "Insights Imaging",
+    "doi": ""
+   },
+   {
+    "id": "MED:40684438",
+    "title": "The antigen presentation landscape of cytokine-stressed human pancreatic islets.",
+    "year": "2025",
+    "venue": "Cell Rep",
+    "doi": "10.1016/j.celrep.2025.115927"
+   }
+  ],
+  "date": "2026-12-02"
+ },
+ {
+  "family": "B",
+  "engine": "pubmed",
+  "query": "(\"learning to defer\"[tiab] OR deferral[tiab] OR \"triage\"[ti]) AND (nodule*[tiab]) AND (\"deep learning\"[tiab] OR \"artificial intelligence\"[tiab]) AND malignan*[tiab]",
+  "count": 1,
+  "records": [
+   {
+    "id": "PMID:42523677",
+    "title": "The role of artificial intelligence in thyroid cytology of indeterminate nodules: from digital cytology to multimodal precision triage.",
+    "year": "2026",
+    "venue": "Front Endocrinol (Lausanne)",
+    "doi": "10.3389/fendo.2026.1800918"
+   }
+  ],
+  "date": "2026-12-02"
+ }
+]
