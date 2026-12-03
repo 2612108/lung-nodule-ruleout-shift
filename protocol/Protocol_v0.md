@@ -30,7 +30,8 @@ analyses) but no rule-out threshold, miss rate, calibration or recalibration ana
 * **Aim 2 – Repair.** Compare repair strategies that use (a) no DLCS labels (prevalence/label-shift adjustment,
   covariate-weighted conformal, size-Mondrian thresholds) and (b) m labelled DLCS patients (local split conformal /
   conformal risk control / Learn-then-Test; intercept and slope recalibration). Estimate the number of local labelled
-  patients needed.
+  patients needed, and whether local transfer learning (head re-training or partial fine-tuning, R5) adds
+  anything over recalibration at the same local budget.
 * **Aim 3 – Yield.** At the guaranteed miss rate, report the fraction of benign patients ruled out, versus
   Lung-RADS category ≤2 and largest nodule < 6 mm.
 
@@ -102,6 +103,20 @@ Notation: s = patient score; α = nominal miss rate (false-negative rate among c
   patients, or pooled LUNA25 + m DLCS patients (weighted), m ∈ {50, 100, 200, 300, 400, 600, 800}; random
   patient-level draws, stratification by cancer status **not** used (mimics a site collecting consecutive cases);
   evaluation on the remaining DLCS patients; 1000 repeats per m.
+
+* **R5 – Local transfer learning (m DLCS labelled patients; added 03/12/2026 on the user's request, before any
+  bài 8 analysis).** Same m grid, same random patient-level draws and the same held-out DLCS patients as R4, so the
+  arms are paired. (a) **Head re-training (CPU):** frozen feature extractor (FMCIB features, and the CNN penultimate
+  features if available), logistic head re-fitted on LUNA25 + m DLCS patients (DLCS weighted ×{1, 5}) or on m DLCS
+  patients warm-started from the LUNA25 head (L2 towards the source weights); then the R4 local conformal / LTT step
+  on a separate part of the m patients (split m into 50% fit / 50% calibrate). (b) **Partial fine-tuning (GPU, after
+  the bài 6 queue):** last block + head of the CNN fine-tuned on the m patients' nodules for a fixed small budget
+  (no early stopping on test data; hyper-parameters fixed in advance from LUNA25 internal folds), followed by the
+  same calibration step. m ≥ 100 only for (b). Inference and evaluation of all arms on CPU.
+  **Hypothesis (prespecified):** at equal m, recalibration (R1d–f, R4) gives a held-out miss rate and benign
+  rule-out fraction no worse than R5; R5(b) is expected to over-fit at small m (DLCS has 144 cancer patients, so
+  m = 100 contains about 7). Comparison = paired difference across the 1000 draws (mean and 2.5/97.5 percentiles);
+  descriptive, no superiority claim unless the 95% interval excludes 0.
 
 Key conceptual point to test (prespecified hypothesis): a class-conditional miss-rate threshold (R0) is invariant to
 pure label (prevalence) shift, so any loss of coverage on DLCS indicates class-conditional shift (case mix, size,
@@ -183,4 +198,4 @@ W10 blind mock review. GPU not needed unless D4 = yes (after the bài 6 queue).
 * **D7 – DLCS label inconsistency:** 26 Malignant_lbl patients without a timing entry and 37 metadata cancers without
   annotations – primary analysis uses Malignant_lbl as released (proposed).
 * **D8 – Target journal** (to verify live per the submission skill; candidates from the plan: Academic Radiology,
-  JIIM, Computers in Biology and Medicine; Radiology: AI as a stretch).
+  JIIM; Radiology: AI as a stretch). Computers in Biology and Medicine removed (dropped from SCIE 11/2025).
