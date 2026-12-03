@@ -1,0 +1,21 @@
+{
+ "luna25": {
+  "patients": 2120,
+  "cancers": 333,
+  "nodules_total": 6163,
+  "auc_cnn": 0.8244528804125894,
+  "auc_fmcib": 0.781216022961966,
+  "auc_size": 0.6232844484103577,
+  "nodule_auc_cnn": 0.8791488349976224
+ },
+ "dlcs": {
+  "patients": 1613,
+  "cancers": 144,
+  "missing_scores": 0,
+  "benign_fu1y": 722,
+  "cancer_1y": 94,
+  "auc_cnn": 0.7882346267302021,
+  "auc_fmcib": 0.7855825958702065,
+  "auc_size": 0.7887262688147644
+ }
+}
