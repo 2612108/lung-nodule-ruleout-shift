@@ -1,0 +1,931 @@
+[
+ {
+  "family": "C",
+  "engine": "pubmed",
+  "query": "(Sybil[tiab] OR \"LCP-CNN\"[tiab] OR \"Lung Cancer Prediction\"[tiab]) AND (calibrat*[tiab] OR threshold*[tiab]) AND (external[tiab] OR validation[tiab]) AND (\"2026/06/01\"[dp]:\"3000\"[dp])",
+  "count": 1,
+  "records": [
+   {
+    "id": "PMID:42831983",
+    "title": "Radiomics machine learning models for lung cancer early diagnosis in heterogenous multicentre chest CT data: LIBRA study results.",
+    "year": "2026",
+    "venue": "Eur Radiol Exp",
+    "doi": "10.1186/s41747-026-00791-2"
+   }
+  ],
+  "date": "2026-12-03"
+ },
+ {
+  "family": "G",
+  "engine": "arxiv",
+  "query": "abs:conformal AND (abs:\"local labels\" OR abs:\"re-certification\" OR abs:recertification OR abs:\"local calibration\" OR abs:\"calibration set size\")",
+  "count": 27,
+  "records": [
+   {
+    "id": "arXiv:2610.35821v2",
+    "title": "A uniform improvement to conformal risk control via a generalization of e-closure",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2508.12085v2",
+    "title": "Unified Conformalized Multiple Testing with Full Data Efficiency",
+    "year": "2025",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2607.01354v1",
+    "title": "Local Conformal Predictions for Calibrated Surrogates",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2305.19901v1",
+    "title": "Adaptive Conformal Regression with Jackknife+ Rescaled Scores",
+    "year": "2023",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2510.07093v3",
+    "title": "Non-Asymptotic Analysis of Efficiency in Conformalized Regression",
+    "year": "2025",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2502.03023v2",
+    "title": "Parametric Scaling Law of Tuning Bias in Conformal Prediction",
+    "year": "2025",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2512.04566v2",
+    "title": "Reliable Statistical Guarantees for Conformal Predictors with Small Datasets",
+    "year": "2025",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2611.37953v1",
+    "title": "Local Matters: Calibration Requirements in Online Conformal Forecasting",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2608.18193v1",
+    "title": "Bound-Aware Per-Organ Recall Risk Control for Multi-Organ CT Segmentation under Clinical Domain Shift",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2608.10553v1",
+    "title": "Retrieval-Corrected Conformal Prediction for Time Series",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2606.00717v1",
+    "title": "Multi-Agent Conformal Prediction with Personalized Statistical Validity",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2603.14198v3",
+    "title": "Efficient Federated Conformal Prediction with Group-Conditional Guarantee",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2602.22432v3",
+    "title": "LoBoost: Model-Native Local Conformal Prediction for Gradient-Boosted Trees",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2611.01512v1",
+    "title": "Abstention Spends Its Budget on Local Label Variance More Than on Novelty: Auditing Conformal Calibration and Selective Prediction under Molecular Scaffold Shift",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2605.08857v1",
+    "title": "RareCP: Regime-Aware Retrieval for Efficient Conformal Prediction",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2608.21591v1",
+    "title": "Reaching the Tail: Calibration Diversity Drives Conformal Coverage under Data Scarcity",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:1511.03953v4",
+    "title": "On extending calibration pairs",
+    "year": "2015",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2611.04066v1",
+    "title": "Graph-Localized Coverage for Conformal Prediction on Inductive Graphs",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2508.17077v3",
+    "title": "CP4SBI: Local Conformal Calibration of Credible Sets in Simulation-Based Inference",
+    "year": "2025",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2510.13297v2",
+    "title": "Federated Conditional Conformal Prediction via Generative Models",
+    "year": "2025",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2605.13028v3",
+    "title": "Local Conformal Calibration of Dynamics Uncertainty from Semantic Images",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2605.24872v1",
+    "title": "Cluster Frequency Conformal Prediction for Local Coverage",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2609.11592v2",
+    "title": "CHOIR: heterogeneity-aware conformal prediction for crash injury severity across driver safety strata",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2610.02765v1",
+    "title": "Localized Conformal Safety Monitoring with Vision-Language Models for Autonomous Driving",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2606.20115v3",
+    "title": "When Average Calibration Fails: Site-Conditional Federated Conformal Risk Control",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2609.25388v2",
+    "title": "PICPIs: Prediction-Interval-Conditional Prediction Intervals",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2608.09166v1",
+    "title": "Particle-Based Conformal Prediction for Contact-Aware Uncertainty Calibration in Stratified Configuration Spaces",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   }
+  ],
+  "date": "2026-12-03"
+ },
+ {
+  "family": "A",
+  "engine": "arxiv",
+  "query": "abs:conformal AND (abs:\"false negative rate\" OR abs:\"miss rate\" OR abs:\"rule-out\" OR abs:\"negative predictive\") AND (abs:screening OR abs:triage)",
+  "count": 4,
+  "records": [
+   {
+    "id": "arXiv:2605.00074v2",
+    "title": "CRC-Screen: Certified DNA-Synthesis Hazard Screening Under Taxonomic Shift",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2603.22331v1",
+    "title": "Conformal Risk Control for Safety-Critical Wildfire Evacuation Mapping: A Comparative Study of Tabular, Spatial, and Graph-Based Models",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:2612.00401v1",
+    "title": "OpenNeuroPD: Uncertainty-Aware Differential Diagnosis of Parkinson's Disease from Blood Transcriptomes with Disentangled Representations and Conformal Abstention",
+    "year": "2026",
+    "venue": "arXiv",
+    "doi": ""
+   },
+   {
+    "id": "arXiv:1710.00028v3",
+    "title": "Static and dynamic scaling behavior of a polymer melt model with triple-well bending potential",
+    "year": "2017",
+    "venue": "arXiv",
+    "doi": ""
+   }
+  ],
+  "date": "2026-12-03"
+ },
+ {
+  "family": "A",
+  "engine": "europepmc",
+  "query": "(\"conformal\" OR \"risk control\" OR \"learn then test\") AND (\"rule-out\" OR \"triage\" OR \"autonomous\") AND (\"CT\" OR \"radiology\") AND (FIRST_PDATE:[2026-09-01 TO 2026-12-31])",
+  "count": 85,
+  "records": [
+   {
+    "id": "PMC:PMC13826774",
+    "title": "Accurate Is Not Safe: Uncertainty-Aware Evaluation of Plasma p-tau217 Triage for Deferring Amyloid PET",
+    "year": "2026",
+    "venue": "Res Sq",
+    "doi": ""
+   },
+   {
+    "id": "MED:42783185",
+    "title": "PathoSafe: Sub-1 KB Out-of-Distribution Rejection and Cluster-Aware Certification for Point-of-Care Pathogen Biosensing.",
+    "year": "2026",
+    "venue": "Biosensors (Basel)",
+    "doi": "10.3390/bios16090518"
+   },
+   {
+    "id": "MED:42791908",
+    "title": "Artificial Intelligence in Arthroplasty: A Comprehensive Structured Critical Review and Descriptive Evidence Map of Validation, Uncertainty, and Workflow Integration.",
+    "year": "2026",
+    "venue": "Bioengineering (Basel)",
+    "doi": "10.3390/bioengineering13091036"
+   },
+   {
+    "id": "MED:42921509",
+    "title": "Conventional Skull Base Chordoma in a Ugandan Adult Male, Presenting with Prolonged Headache: A Case Report.",
+    "year": "2026",
+    "venue": "Int Med Case Rep J",
+    "doi": "10.2147/imcrj.s626932"
+   },
+   {
+    "id": "MED:42722951",
+    "title": "Selected Abstracts from the SIIM 2026 Annual Meeting of the Society for Imaging Informatics in Medicine (SIIM).",
+    "year": "2026",
+    "venue": "J Imaging Inform Med",
+    "doi": "10.1007/s10278-026-02201-w"
+   },
+   {
+    "id": "MED:43065067",
+    "title": "RapidArc dynamic versus IMRT and VMAT for endometrial cancer SIB radiotherapy.",
+    "year": "2026",
+    "venue": "Radiat Oncol",
+    "doi": "10.1186/s13014-026-02933-7"
+   },
+   {
+    "id": "MED:43122011",
+    "title": "Trustworthy multimodal biosensing in cardiovascular health: integrating uncertainty, causality, and signal integrity for clinical reliability.",
+    "year": "2026",
+    "venue": "Front Bioeng Biotechnol",
+    "doi": "10.3389/fbioe.2026.1925414"
+   },
+   {
+    "id": "MED:43088914",
+    "title": "Explainable AI for Acute Ischemic Stroke Neuroimaging: A Critical Review of SHAP and Grad-CAM Applications and Their Methodological Limitations.",
+    "year": "2026",
+    "venue": "Diagnostics (Basel)",
+    "doi": "10.3390/diagnostics16223833"
+   },
+   {
+    "id": "MED:43033215",
+    "title": "RTHistory: An automated tool for the extraction and presentation of radiotherapy course history for continuity of care applications.",
+    "year": "2026",
+    "venue": "J Appl Clin Med Phys",
+    "doi": "10.1002/acm2.70910"
+   },
+   {
+    "id": "MED:42921620",
+    "title": "Digital Twins in Oncology: From Multimodal Data Integration to Precision Clinical Practice.",
+    "year": "2026",
+    "venue": "Indian J Radiol Imaging",
+    "doi": "10.1055/s-0046-1827804"
+   },
+   {
+    "id": "MED:42825038",
+    "title": "Comparative diagnostic value of a blood-based three-gene DNA methylation assay and a seven-autoantibody panel for differentiating pulmonary nodules.",
+    "year": "2026",
+    "venue": "J Liq Biopsy",
+    "doi": "10.1016/j.jlb.2026.100498"
+   },
+   {
+    "id": "MED:42835091",
+    "title": "A bacteria-releasing mucoadhesive sheet for localized delivery and penetrative therapy of gastrointestinal cancer.",
+    "year": "2026",
+    "venue": "Mater Today Bio",
+    "doi": "10.1016/j.mtbio.2026.103710"
+   },
+   {
+    "id": "MED:42890210",
+    "title": "AI in Proton Therapy Treatment Planning: A Narrative Review.",
+    "year": "2026",
+    "venue": "Int J Part Ther",
+    "doi": "10.1016/j.ijpt.2026.101965"
+   },
+   {
+    "id": "MED:42923699",
+    "title": "The dashboard says \"perfect:\" a systematic audit of label-free model monitoring and test-time adaptation under temporal distribution shift in network intrusion detection.",
+    "year": "2026",
+    "venue": "Front Artif Intell",
+    "doi": "10.3389/frai.2026.1928858"
+   },
+   {
+    "id": "MED:42974481",
+    "title": "Artificial Intelligence-Enabled Nanomedicine in Precision Oncology: Diagnosis, Targeted Therapy, and Clinical Translation.",
+    "year": "2026",
+    "venue": "Int J Nanomedicine",
+    "doi": "10.2147/ijn.s644095"
+   },
+   {
+    "id": "MED:42786165",
+    "title": "Artificial intelligence in biomarker discovery for diseases: diagnostic and therapeutic prospects.",
+    "year": "2026",
+    "venue": "Signal Transduct Target Ther",
+    "doi": "10.1038/s41392-026-02946-4"
+   },
+   {
+    "id": "MED:42814225",
+    "title": "From imaging enhancement to surgical autonomy: the evolutionary role of nanotechnology in AI-driven robotic surgery.",
+    "year": "2026",
+    "venue": "Discov Nano",
+    "doi": "10.1186/s11671-026-04951-6"
+   },
+   {
+    "id": "MED:42948562",
+    "title": "Artificial intelligence and anti-cancer drugs: advancing discovery, personalization, and precision oncology.",
+    "year": "2026",
+    "venue": "Front Oncol",
+    "doi": "10.3389/fonc.2026.1885312"
+   },
+   {
+    "id": "MED:42899250",
+    "title": "Expert Consensus on the Standardized Diagnosis, Treatment, and Management of Cancer in High-Altitude Regions of China.",
+    "year": "2026",
+    "venue": "Cancer Innov",
+    "doi": "10.1002/cai2.70084"
+   },
+   {
+    "id": "MED:42687171",
+    "title": "Clinical evaluation using first-day assessment of patient suitability for successful performance of deep inspiration breath-hold for breast cancer radiotherapy.",
+    "year": "2026",
+    "venue": "Radiat Oncol",
+    "doi": "10.1186/s13014-026-02919-5"
+   },
+   {
+    "id": "MED:42938139",
+    "title": "From Counting Cells to Reconstructing Death: A Commentary on Artificial Intelligence in Forensic Histopathology.",
+    "year": "2026",
+    "venue": "Diagnostics (Basel)",
+    "doi": "10.3390/diagnostics16203299"
+   },
+   {
+    "id": "MED:43091048",
+    "title": "Deep Myometrial Invasion in Superficial Spreading Squamous Cell Carcinoma of the Cervix: A Rare Case Report.",
+    "year": "2026",
+    "venue": "J Clin Med",
+    "doi": "10.3390/jcm15229015"
+   },
+   {
+    "id": "MED:43080538",
+    "title": "Emergency Chemotherapy Improves Acute Respiratory Distress Syndrome Caused by Primary Small Cell Neuroendocrine Carcinoma of the Vagina: A Case Report.",
+    "year": "2026",
+    "venue": "Clin Case Rep",
+    "doi": "10.1002/ccr3.73953"
+   },
+   {
+    "id": "PMC:PMC13579002",
+    "title": "Multimodal medical diagnosis: a mini review of LLM–vision fusion models in low-resource healthcare settings",
+    "year": "",
+    "venue": "Front Digit Health",
+    "doi": ""
+   },
+   {
+    "id": "MED:43092582",
+    "title": "A Comprehensive Review of Plant Root-Stem Detection Methods.",
+    "year": "2026",
+    "venue": "Sensors (Basel)",
+    "doi": "10.3390/s26227101"
+   },
+   {
+    "id": "MED:42948033",
+    "title": "Patient selection strategies for deep inspiration breath-hold in left-sided breast cancer: a review of current evidence and future directions.",
+    "year": "2026",
+    "venue": "Front Oncol",
+    "doi": "10.3389/fonc.2026.1949600"
+   },
+   {
+    "id": "MED:43011691",
+    "title": "From discordance to clinical decision support: integrating longitudinal imaging and ctDNA through multimodal artificial intelligence in precision oncology.",
+    "year": "2026",
+    "venue": "Front Oncol",
+    "doi": "10.3389/fonc.2026.1963645"
+   },
+   {
+    "id": "MED:42972332",
+    "title": "Balancing innovation and ethics: responsible governance of artificial intelligence hallucinations in healthcare.",
+    "year": "2026",
+    "venue": "Philos Ethics Humanit Med",
+    "doi": "10.1186/s13010-026-00237-y"
+   },
+   {
+    "id": "MED:43036064",
+    "title": "MEC-BioSense: Material-Encoded Capillary Biointerface for Autonomous Whole-Blood Biomarker Sensing.",
+    "year": "2026",
+    "venue": "Adv Sci (Weinh)",
+    "doi": "10.1002/advs.78742"
+   },
+   {
+    "id": "MED:42882276",
+    "title": "Machine Learning and Deep Learning for Early Disease Detection Across Modalities: A Comprehensive Review of Methods, Applications, and Clinical Translation.",
+    "year": "2026",
+    "venue": "Diagnostics (Basel)",
+    "doi": "10.3390/diagnostics16193121"
+   },
+   {
+    "id": "MED:43035915",
+    "title": "Spinal Cord-Computer Interface for Motor Recovery After Spinal Cord Injury: Conceptual Framework, Mechanisms, and Clinical Translation.",
+    "year": "2026",
+    "venue": "Adv Sci (Weinh)",
+    "doi": "10.1002/advs.78517"
+   },
+   {
+    "id": "MED:42801586",
+    "title": "Translational Barriers and AI-Driven Challenges of Microfluidics-Enabled Wearables and Implantable Systems in Personalized Medicine.",
+    "year": "2026",
+    "venue": "Adv Sci (Weinh)",
+    "doi": "10.1002/advs.77296"
+   },
+   {
+    "id": "MED:43028756",
+    "title": "Governing Clinical AI Deployment: A Mathematical Framework for Transparency-Dependent Autonomy.",
+    "year": "2026",
+    "venue": "Healthcare (Basel)",
+    "doi": "10.3390/healthcare14213736"
+   },
+   {
+    "id": "MED:42796312",
+    "title": "Artificial Intelligence for Automated Recognition of Hepatocystic Anatomy During Laparoscopic Cholecystectomy: Current Evidence, Clinical Readiness, and Future Directions.",
+    "year": "2026",
+    "venue": "Medicina (Kaunas)",
+    "doi": "10.3390/medicina62091705"
+   },
+   {
+    "id": "MED:43093189",
+    "title": "Device Connections, Architecture, and Sensors in the Internet of Healthcare Things: An Elastomer Composite Prospects.",
+    "year": "2026",
+    "venue": "Polymers (Basel)",
+    "doi": "10.3390/polym18222863"
+   },
+   {
+    "id": "MED:42935675",
+    "title": "Personalized &lt;i&gt;in situ&lt;/i&gt; bioprinting of skin: designing a blueprint for clinical translation.",
+    "year": "2026",
+    "venue": "Front Bioeng Biotechnol",
+    "doi": "10.3389/fbioe.2026.1895767"
+   },
+   {
+    "id": "MED:42982737",
+    "title": "Wearable E-Textiles for Cardiovascular Monitoring: Materials, Devices, and Integrated Systems.",
+    "year": "2026",
+    "venue": "Adv Sci (Weinh)",
+    "doi": "10.1002/advs.77999"
+   },
+   {
+    "id": "PMC:PMC13674476",
+    "title": "Magnetically gated millimeter-scale capsule power system for leadless electrotherapy",
+    "year": "2026",
+    "venue": "Sci Adv",
+    "doi": ""
+   },
+   {
+    "id": "MED:42851412",
+    "title": "Diagnostic accuracy of circulating blood biomarker families in acute ischemic stroke: a secondary grouped meta-analysis with primary-study verification.",
+    "year": "2026",
+    "venue": "Front Neurol",
+    "doi": "10.3389/fneur.2026.1856224"
+   },
+   {
+    "id": "MED:42929918",
+    "title": "Conductive Gels for Wearable and Attachable Healthcare Devices: Materials, Sensing Mechanisms, Interfaces and Applications.",
+    "year": "2026",
+    "venue": "Gels",
+    "doi": "10.3390/gels12100883"
+   },
+   {
+    "id": "MED:42842668",
+    "title": "Mitigating lateral sensing blind spots: A dual-segment bronchoscopic robot with a bioinspired skin.",
+    "year": "2026",
+    "venue": "Sci Adv",
+    "doi": "10.1126/sciadv.aeh9503"
+   },
+   {
+    "id": "MED:42762245",
+    "title": "Management of metastatic spinal disease in low- and middle-income countries: an international survey of practices and challenges in Latin America.",
+    "year": "2026",
+    "venue": "Neurosurg Rev",
+    "doi": "10.1007/s10143-026-04501-9"
+   },
+   {
+    "id": "MED:42852689",
+    "title": "A two-stage framework for fast proton spot map generation in pencil beam scanning prostate SBRT planning.",
+    "year": "2026",
+    "venue": "Med Phys",
+    "doi": "10.1002/mp.70693"
+   },
+   {
+    "id": "MED:42886453",
+    "title": "Toward integrated multimodal artificial intelligence in bone marrow examination: current state and open challenges.",
+    "year": "2026",
+    "venue": "Blood Res",
+    "doi": "10.1007/s44313-026-00177-8"
+   },
+   {
+    "id": "MED:42840247",
+    "title": "Integrating mathematical modelling and artificial intelligence to combat emerging viral syndemics: A systematic review.",
+    "year": "2026",
+    "venue": "New Microbes New Infect",
+    "doi": "10.1016/j.nmni.2026.101843"
+   },
+   {
+    "id": "MED:42860045",
+    "title": "Reference frame for adult brainstem gliomas.",
+    "year": "2026",
+    "venue": "Oncologist",
+    "doi": "10.1093/oncolo/oyag403"
+   },
+   {
+    "id": "MED:42884114",
+    "title": "Artificial Intelligence in Photodynamic Therapy: From Molecular Design of Photosensitizers to Intelligent Delivery, Adaptive Dosimetry, and Personalized Prognostication of Results.",
+    "year": "2026",
+    "venue": "Int J Mol Sci",
+    "doi": "10.3390/ijms27198871"
+   },
+   {
+    "id": "MED:43028416",
+    "title": "A Review of Machine Learning Approaches to Eye Disease Detection: Current Trends, Challenges and Future Directions.",
+    "year": "2026",
+    "venue": "Diagnostics (Basel)",
+    "doi": "10.3390/diagnostics16213546"
+   },
+   {
+    "id": "MED:41370148",
+    "title": "Keeping Medical AI Healthy and Trustworthy: A Review of Detection and Correction Methods for System Degradation.",
+    "year": "2026",
+    "venue": "IEEE Trans Biomed Eng",
+    "doi": "10.1109/tbme.2025.3642706"
+   },
+   {
+    "id": "MED:42771136",
+    "title": "Laser-Synthesized Carbon-Coated Elemental Bismuth Nanoparticles for Sustained Reactive Oxygen Species Generation Under Visible-Light Irradiation.",
+    "year": "2026",
+    "venue": "Small",
+    "doi": "10.1002/smll.75889"
+   },
+   {
+    "id": "MED:42713910",
+    "title": "Early stage nonsmall cell lung cancer: Toward a risk-adaptive paradigm in the era of biologic precision.",
+    "year": "2026",
+    "venue": "CA Cancer J Clin",
+    "doi": "10.3322/caac.70100"
+   },
+   {
+    "id": "MED:42938217",
+    "title": "AdaSwitch3D: Reliability-Aware Human-in-the-Loop Artificial Intelligence for Breast Tumor Segmentation in Dynamic Contrast-Enhanced MRI Across Unseen Centers.",
+    "year": "2026",
+    "venue": "Diagnostics (Basel)",
+    "doi": "10.3390/diagnostics16203378"
+   },
+   {
+    "id": "MED:42440347",
+    "title": "Circadian Genotypes in PER3 and Time of Prostate Cancer Radiotherapy Interact to Affect Risk of Late Side Effects.",
+    "year": "2026",
+    "venue": "Clin Cancer Res",
+    "doi": "10.1158/1078-0432.ccr-26-0268"
+   },
+   {
+    "id": "MED:42959682",
+    "title": "Optimal timing of thoracic radiotherapy with osimertinib in unresectable EGFR-mutant non-small cell lung cancer.",
+    "year": "2026",
+    "venue": "Oncol Lett",
+    "doi": "10.3892/ol.2026.15906"
+   },
+   {
+    "id": "MED:42796167",
+    "title": "Task-Oriented Biomedical Microrobots: Access, Working Environment, Actuation, Body Design, Detection and Control.",
+    "year": "2026",
+    "venue": "Micromachines (Basel)",
+    "doi": "10.3390/mi17091048"
+   },
+   {
+    "id": "MED:42812789",
+    "title": "Research progress on digital-twin-driven full life-cycle design and manufacturing of rehabilitation assistive devices.",
+    "year": "2026",
+    "venue": "Front Bioeng Biotechnol",
+    "doi": "10.3389/fbioe.2026.1820883"
+   },
+   {
+    "id": "MED:43093200",
+    "title": "Durability of Fiber-Reinforced Polymer Composites in Harsh Civil Infrastructure Environments: Mechanisms, Prediction and Design.",
+    "year": "2026",
+    "venue": "Polymers (Basel)",
+    "doi": "10.3390/polym18222874"
+   },
+   {
+    "id": "MED:42895905",
+    "title": "Sentence Completion Expressive Language Task-Preschool: Preliminary Evidence of Validity and Feasibility for the Neuroimaging Environment.",
+    "year": "2026",
+    "venue": "J Speech Lang Hear Res",
+    "doi": "10.1044/2026_jslhr-25-00365"
+   },
+   {
+    "id": "PMC:PMC13817277",
+    "title": "Letter of Thanks for UEG Week 2026 Reviewers",
+    "year": "2026",
+    "venue": "United European Gastroenterol J",
+    "doi": ""
+   },
+   {
+    "id": "MED:43054762",
+    "title": "From classical signal detection theory to modern probabilistic classifiers: a review and unifying perspective for imaging science.",
+    "year": "2026",
+    "venue": "J Med Imaging (Bellingham)",
+    "doi": "10.1117/1.jmi.13.s2.s22407"
+   }
+  ],
+  "date": "2026-12-03"
+ },
+ {
+  "family": "D",
+  "engine": "openalex-filter",
+  "query": "title_and_abstract.search:Lung-RADS,title_and_abstract.search:artificial intelligence,from_publication_date:2026-10-01",
+  "count": 5,
+  "records": [
+   {
+    "id": "W7221832390",
+    "title": "Comparison of Sybil Artificial Intelligence With Lung-RADS for Lung Cancer Detection on Low-Dose CT Screening",
+    "year": 2026,
+    "venue": "Journal of Thoracic Oncology",
+    "doi": "10.1016/j.jtho.2026.104387"
+   },
+   {
+    "id": "W7223105602",
+    "title": "ACR Lung-RADS: updates and future directions",
+    "year": 2026,
+    "venue": "Cancer Imaging",
+    "doi": "10.1186/s40644-026-01140-7"
+   },
+   {
+    "id": "W7225696738",
+    "title": "LungAI: An AI Biomarker that Refines Lung-RADS v2022 Triage of Screen-Detected Pulmonary Nodules",
+    "year": 2026,
+    "venue": "medRxiv",
+    "doi": "10.64898/2026.11.09.26367662"
+   },
+   {
+    "id": "W7215085204",
+    "title": "Artificial intelligence in pulmonology and respiratory health current capabilities, limitations, and a validation agenda for Latin America",
+    "year": 2026,
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "doi": "10.5281/zenodo.23088891"
+   },
+   {
+    "id": "W7240928299",
+    "title": "Digital platforms for lung cancer screening management based on low-dose computed tomography (literature review)",
+    "year": 2026,
+    "venue": "Medical Visualization",
+    "doi": "10.24835/607-0763-1692"
+   }
+  ],
+  "date": "2026-12-03"
+ },
+ {
+  "family": "C",
+  "engine": "openalex-filter",
+  "query": "title_and_abstract.search:Sybil,title_and_abstract.search:calibration,from_publication_date:2026-01-01",
+  "count": 28,
+  "records": [
+   {
+    "id": "W7225909234",
+    "title": "HIoT-Sybil: A Simulated RPL Dataset of Sybil Attacks in Healthcare IoT Networks",
+    "year": 2026,
+    "venue": "IEEE DataPort",
+    "doi": "10.21227/rf3p-wq21"
+   },
+   {
+    "id": "W7164403788",
+    "title": "A Robust Framework for Sybil Attack Detection in Vehicular Ad Hoc Networks",
+    "year": 2026,
+    "venue": "arXiv",
+    "doi": "10.48550/arxiv.2606.11667"
+   },
+   {
+    "id": "W7208794496",
+    "title": "Epistemic Sybil Resistance: Multiplying AI Agents Without Multiplying Evidence",
+    "year": 2026,
+    "venue": "arXiv",
+    "doi": "10.48550/arxiv.2609.01873"
+   },
+   {
+    "id": "W7157883525",
+    "title": "Calibration-Gated Reputation",
+    "year": 2026,
+    "venue": "SSRN Electronic Journal",
+    "doi": "10.2139/ssrn.6505678"
+   },
+   {
+    "id": "W7171712150",
+    "title": "Proof of Calibration — Reputation from Strictly Proper Scoring Rules: the Exact Price of Faking Skill",
+    "year": 2026,
+    "venue": "SSRN Electronic Journal",
+    "doi": "10.2139/ssrn.7110898"
+   },
+   {
+    "id": "W7213906567",
+    "title": "Hierarchical Trust Management for C-V2X Networks: A Game-Theoretic Edge-Cloud Architecture with LLM-Driven Calibration",
+    "year": 2026,
+    "venue": "Intelligent Automation & Soft Computing",
+    "doi": "10.32604/iasc.2026.088003"
+   },
+   {
+    "id": "W7118009625",
+    "title": "Virtual-Eyes: Quantitative Validation of a Lung CT Quality-Control Pipeline for Foundation-Model Cancer Risk Prediction",
+    "year": 2026,
+    "venue": "Medical Imaging with Deep Learning",
+    "doi": "10.48550/arxiv.2512.24294"
+   },
+   {
+    "id": "W7150964916",
+    "title": "Adversarial Disclosure Economics: Attacks on the Judgment Data Stream and the Cross-Disciplinary Defense That Unification Provides",
+    "year": 2026,
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "doi": "10.5281/zenodo.19438664"
+   },
+   {
+    "id": "W7163358428",
+    "title": "Device behavioural blueprint (DB2): A risk-aware framework for unique device behaviour profiling using microarchitectural variations",
+    "year": 2026,
+    "venue": "Journal of Network and Computer Applications",
+    "doi": "10.1016/j.jnca.2026.104526"
+   },
+   {
+    "id": "W7236512070",
+    "title": "Arcenix: a blockchain backed framework for adaptive quota management and fair resource allocation in AI API services",
+    "year": 2026,
+    "venue": "DR-NTU (Nanyang Technological University)",
+    "doi": ""
+   },
+   {
+    "id": "W7214390337",
+    "title": "Post-Consultation Position Paper: Attribution Infrastructure for Autonomous Financial Agents",
+    "year": 2026,
+    "venue": "SSRN Electronic Journal",
+    "doi": "10.2139/ssrn.7511058"
+   },
+   {
+    "id": "W7151257514",
+    "title": "Secure and Explainable Federated Learning for IoT Intrusion Detection: A Comprehensive Survey",
+    "year": 2026,
+    "venue": "IEEE Open Journal of the Communications Society",
+    "doi": "10.1109/ojcoms.2026.3681580"
+   },
+   {
+    "id": "W7217582133",
+    "title": "AI-Based Credit Risk Scoring in Blockchain-Enabled Lending Platforms",
+    "year": 2026,
+    "venue": "Scientific Journal of Artificial Intelligence and Blockchain Technologies",
+    "doi": ""
+   },
+   {
+    "id": "W7162395252",
+    "title": "Proof of Useful Attestation: A Consensus Primitive for Attestation-Native Chains",
+    "year": 2026,
+    "venue": "arXiv",
+    "doi": "10.48550/arxiv.2605.25844"
+   },
+   {
+    "id": "W7220166662",
+    "title": "Risk-Calibrated Trust Modeling for Secure Distributed Intelligence across Wireless, AI, and Blockchain Ecosystems",
+    "year": 2026,
+    "venue": "INTERNATIONAL JOURNAL OF RESEARCH & SOCIAL SCIENCES",
+    "doi": "10.66238/ijrss.v6i2.119"
+   },
+   {
+    "id": "W7221909601",
+    "title": "A Competence and Reputation-Based Model for Quality Assurance in a Service Delivery Network Based on the Concept of Time Banking on Blockchain",
+    "year": 2026,
+    "venue": "Intelligent Multimedia Processing and Communication Systems (IMPCS)   سامانه‌های پردازشی و ارتباطی چندرسانه‌ای هوشمند",
+    "doi": "10.71856/impcs.2026.1246868"
+   },
+   {
+    "id": "W7240566452",
+    "title": "AI Analytics for V2X Misbehavior Recognition Using Qubit-Aided Feature Encoding",
+    "year": 2026,
+    "venue": "Journal of AI Analytics and Applications",
+    "doi": "10.63646/kcjs1322"
+   },
+   {
+    "id": "W7165728119",
+    "title": "Trust and Reputation in Federated Learning: A Systematic Literature Review of Mechanisms, Evaluation Practices, and Open Challenges",
+    "year": 2026,
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "doi": "10.5281/zenodo.20813690"
+   },
+   {
+    "id": "W7221922620",
+    "title": "EL-RAKHAWI COMPREHENSIVE FRAMEWORK FOR DECENTRALIZED PEER-TO-PEER (P2P) SYSTEMS Resilience, Security, and Economic Viability in Mobile and Wireless Environments",
+    "year": 2026,
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "doi": "10.5281/zenodo.23389238"
+   },
+   {
+    "id": "W7234344725",
+    "title": "The AI Agent Passport: A Fraud-First Identity Architecture for Agent-Driven Personal Loan Applications",
+    "year": 2026,
+    "venue": "",
+    "doi": "10.1109/gaiss66401.2026.11779648"
+   },
+   {
+    "id": "W7235930775",
+    "title": "Reproducibility Package and eBPF/XDP Source Code for XDP-HCAC",
+    "year": 2026,
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "doi": "10.5281/zenodo.24334799"
+   },
+   {
+    "id": "W7224322458",
+    "title": "A Threat-Modeled Zero-Knowledge Identity Specification for Spatial Privacy in Immersive Metaverse Systems",
+    "year": 2026,
+    "venue": "IEEE Open Journal of the Computer Society",
+    "doi": "10.1109/ojcs.2026.3745223"
+   },
+   {
+    "id": "W7167813843",
+    "title": "FedMark-FM: Auditable, Risk-Adjusted Data Markets for Federated Foundation-Model Adaptation",
+    "year": 2026,
+    "venue": "arXiv",
+    "doi": "10.48550/arxiv.2607.07529"
+   },
+   {
+    "id": "W7240208035",
+    "title": "Secure-LEACH-ML",
+    "year": 2026,
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "doi": "10.5281/zenodo.24612353"
+   },
+   {
+    "id": "W7164814671",
+    "title": "A Self-Relative Constraint Theory of Reality Contact in Observable Signal Processes",
+    "year": 2026,
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "doi": "10.5281/zenodo.20703438"
+   },
+   {
+    "id": "W7170138632",
+    "title": "DATZ-TM: Zero-Trust intrusion detection for VANETs with temporal graph neural networks",
+    "year": 2026,
+    "venue": "Scientific Reports",
+    "doi": "10.1038/s41598-026-61006-7"
+   },
+   {
+    "id": "W7167905876",
+    "title": "The Isonomia Commons: A Constitutional Design for Autonomous Agent Labor Markets — Path A Feasibility Baseline",
+    "year": 2026,
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "doi": "10.5281/zenodo.21287288"
+   },
+   {
+    "id": "W7136038287",
+    "title": "Sigil: Adversarial Verification of Risk Detection via Cryptoeconomic Reasoning Bonds",
+    "year": 2026,
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "doi": "10.5281/zenodo.19027461"
+   }
+  ],
+  "date": "2026-12-03"
+ }
+]

@@ -214,3 +214,128 @@ conformal NSCLC treatment-response papers.
 3. Do **not** cite the group's unpublished bài 4 (AJR, Lung-RADS added value) or bài 7 (kernel pairs).
 4. Limitations of this gate: Semantic Scholar, Scopus, WoS, IEEE Xplore and Google Scholar "cited by" were not
    searched; full texts were not read (abstracts only); OpenAlex citation coverage of 2026 preprints is incomplete.
+
+---
+
+## Re-check 2026-12-04 (pre-freeze)
+
+Searches run 2026-12-03/04 by an agent; script `src/novelty_recheck.py` (pass R1) and an inline supplementary pass (R2,
+`search_raw/recheck_search2.json`). Raw outputs: `lit/search_raw/recheck_search.json`, `recheck_search2.json`,
+`recheck_abs1.json`, `recheck_abs2.json`, `recheck_epmc_*.json`. Every record was tagged `new` if its DOI/title was not
+in the 2/12 raw files. Generic User-Agent, no personal data sent. Semantic Scholar MCP again refused connection
+(**not searched**); Scopus/WoS/Google Scholar not searched.
+
+### Query log (hits = engine count; "new" = records not seen on 2/12 among those returned)
+
+| # | Fam | Engine | Query (abridged) | Hits | New/returned |
+|---|---|---|---|---|---|
+| R1 | A | openalex-filter | conformal + nodule | 417 | 0/100 |
+| R2 | A | openalex-filter | conformal + lung cancer | 4621 | 99/100 (radiotherapy noise) |
+| R3 | A | openalex-filter | conformal + Lung-RADS | 18 | 16/18 (none relevant) |
+| R4 | A | openalex-filter | risk control + lung cancer screening | 4288 | 88/100 |
+| R5 | A | openalex-filter | learn then test + medical | 14601 | 100/100 |
+| R6 | A | openalex-filter | weighted conformal + medical imaging | 86 | 80/86 |
+| R7 | A | openalex-filter | conformal + label shift | 776 | 96/100 |
+| R8 | A | openalex-filter | conformal + false negative rate + medical | 49 | 44/49 |
+| R9 | D | openalex-filter | safety net + lung cancer screening | 165 | 97/100 (safety-net hospitals) |
+| R10 | D | openalex-filter | rule out + benign + nodule | 858 | 94/100 |
+| R11 | D | openalex-filter | NPV + Lung-RADS + deep learning | 5 | 4/5 |
+| R12 | C | openalex-filter | recalibration + nodule | 35 | 12/35 |
+| R13 | C | openalex-filter | calibration + nodule malignancy + external | 62 | 38/62 |
+| R14 | C | openalex-filter | prevalence + nodule malignancy + shift | 47 | 40/47 |
+| R15 | G | openalex-filter | fine-tuning + nodule malignancy + local | 4 | 4/4 |
+| R16 | G | openalex-filter | transfer learning + nodule + site | 21 | 21/21 |
+| R17 | G | openalex-filter | sample size + recalibration + deep learning | 30 | 30/30 |
+| R18 | E | openalex-filter | LUNA25 | 97 | 0/97 |
+| R19 | E | openalex-filter | Duke Lung Cancer Screening | 143 | 0/100 |
+| R20 | E | openalex-filter | DLCS + nodule | 27 | 18/27 (acronym noise) |
+| R21 | R | openalex-filter | lung nodule + malignancy, pub ≥2026-11-01 | 66 | 56/66 |
+| R22 | R | openalex-filter | pulmonary nodule + malignancy, pub ≥2026-11-01 | 79 | 71/79 |
+| R23 | R | openalex-filter | lung cancer screening + deep learning, pub ≥2026-11-01 | 28 | 26/28 |
+| R24 | R | openalex-filter | conformal + medical, pub ≥2026-11-01 | 70 | 67/70 |
+| R25 | A | pubmed | conformal + (nodule/lung cancer/Lung-RADS), dp ≥2026/11/01 | 6 | 0/6 |
+| R26 | A | pubmed | ("conformal prediction"/"conformal risk control"/"learn then test") + lung/pulmonary/thoracic/chest | 15 | 4/15 |
+| R27 | D | pubmed | (safety net/rule-out) + (LCS/Lung-RADS) + AI/DL | 3 | 0/3 |
+| R28 | C | pubmed | (recalibrat*/label shift/prevalence shift/miscalibrat*) + (nodule/LCS) + AI/DL/ML | 10 | 1/10 |
+| R29 | G | pubmed | (fine-tun*/transfer learning/local adaptation) + nodule + malignan* + external/site + (number of/sample size/few) | 3 | 3/3 |
+| R30 | E | pubmed | LUNA25 / Duke Lung Cancer Screening / DLCS + nodule | 12 | 0/12 |
+| R31 | R | pubmed | nodule + malignan* + AI/DL, edat ≥2026/11/15 | 5 | 4/5 |
+| R32 | A | europepmc | conformal + nodule/LCS/Lung-RADS, FIRST_PDATE 2026-11/12 | 2 | 1/2 (not relevant) |
+| R33 | A | europepmc | "conformal risk control" + (lung or CT) | 8 | 8/8 |
+| R34 | D | europepmc | (safety-net/rule-out) + Lung-RADS + AI/DL, 2026-06 to 12 | 18 | 11/18 |
+| R35 | C | europepmc | (recalibration/label shift/prevalence shift) + nodule + AI/DL, 2026 | 152 | 115/152 |
+| R36 | G | europepmc | (fine-tuning/transfer learning/local data) + pulmonary nodule + malignancy + external + (number of/sample size/learning curve) | 225 | 148/200 |
+| R37 | E | europepmc | LUNA25 / Duke Lung Cancer Screening / DLCS24 | 21 | 0/21 |
+| R38 | R | europepmc | (pulmonary/lung nodule) + malignancy + AI/DL, FIRST_PDATE ≥2026-11-15 | 6 | 6/6 |
+| R39 | A | arxiv | abs:conformal + (nodule / "lung cancer" / Lung-RADS) | 22 | 0/22 |
+| R40 | A | arxiv | ("conformal risk control" / "learn then test") + medical/clinical/radiology | 27 | 26/27 |
+| R41 | A | arxiv | conformal + (label/prior/prevalence shift) + medical/clinical | 3 | 3/3 |
+| R42 | C | arxiv | (recalibration/label shift/prevalence) + (nodule / LCS) | 17 | 13/17 |
+| R43 | G | arxiv | (fine-tuning/transfer learning) + nodule + malignancy | 18 | 15/18 |
+| R44 | E | arxiv | LUNA25 / "Duke Lung Cancer Screening" / DLCS | 149 | 95/100 (acronym noise; 0 relevant new) |
+| R45 | D | arxiv | (rule-out/safety net) + (lung cancer / nodule) | 1 | 0/1 |
+| R46 | A | crossref | conformal prediction rule-out lung nodule malignancy prevalence shift | 2.46M | 10/40 |
+| R47 | C | crossref | recalibration deep learning lung nodule malignancy external screening cohort | 4.97M | 28/40 |
+| R48 | A | crossref | conformal risk control false negative rate lung cancer screening | 9.24M | 39/40 |
+| R49 | C | pubmed | (Sybil/LCP-CNN/Lung Cancer Prediction) + (calibrat*/threshold*) + external, dp ≥2026/06 | 1 | 1/1 (radiomics, not relevant) |
+| R50 | G | arxiv | conformal + (local labels / re-certification / local calibration / calibration set size) | 27 | – |
+| R51 | A | arxiv | conformal + (FNR / miss rate / rule-out / NPV) + (screening/triage) | 4 | – (none medical imaging) |
+| R52 | A | europepmc | (conformal/risk control/LTT) + (rule-out/triage/autonomous) + (CT/radiology), 2026-09 to 12 | 85 | – (none relevant) |
+| R53 | D | openalex-filter | Lung-RADS + artificial intelligence, pub ≥2026-10-01 | 5 | – |
+| R54 | C | openalex-filter | Sybil + calibration, 2026 | 28 | – (Sybil-attack noise) |
+| W7 | – | WebSearch | conformal risk control rule-out benign lung nodules miss rate guarantee external validation 2026 | – | Hulsman only |
+| W8 | – | WebSearch | lung nodule DL recalibration prevalence shift local site number of cases fine-tuning 2026 | – | Cai 2023 (new, below) |
+
+Citing-works checks (OpenAlex `cites:`): PeriKAN-Fusion W7242011639 → **0**; Hulsman 2412.20167 → 7 (0 new);
+LUNA25 RYAI → 8 (0 new); DLCS RYAI → 22 (0 new); Reeves RYCT 2026 → 0; Tushar 2608.07857 → 1 (0 new);
+Peeters 2024 → 14 (1 new, COPD review); Mehrtens pitfalls → 20 (19 new; relevant ones below);
+Dimas Asmara SR → 4 (RYAI editorial 10.1148/ryai.260529, no abstract); Heuvelmans 2021 → 245 (title-screened,
+nothing on guarantees/recalibration).
+
+### New verified papers (abstract read)
+
+| # | Paper | ID | Class | Note |
+|---|---|---|---|---|
+| N1 | Adhikary, Chabi, Mastmeyer. Bound-aware per-organ recall risk control for multi-organ CT segmentation under clinical domain shift. arXiv 2026-08 | arXiv:2608.18193 | **PARTIAL (method, high)** | Frozen nnU-Net; per-organ FNR thresholds (RCPS/CRC) calibrated on AMOS fail on RAOS (7/12 organs exceed α); estimates the **number of local cases to re-certify** (WSR ≈25, HB 30–40, CRC 10–15). Same "guarantee breaks after shift → local re-certification budget" design, but segmentation, not malignancy rule-out, no label shift. |
+| N2 | Khanmohammadi, Thind, Ghassemi. Adapt or calibrate? How local labels buy certified coverage in medical VQA. arXiv 2026-06 | arXiv:2606.15910 | **PARTIAL (method, high)** | Learn-then-Test; compares spending local labels on **adapting a probe vs. only re-setting the threshold**, as a function of label budget. Same "local recalibration vs local adaptation vs m" question, but VLM/VQA. |
+| N3 | Nowroozi et al. AI risk-stratifying lung cancer screenings for extending intervals. medRxiv 2026-11 | 10.64898/2026.11.03.26367146 | **PARTIAL (clinical, medium)** | Sybil and Brock thresholds **calibrated on an NLST subset** applied to a US safety-net hospital cohort (n=3120, 6-y incidence 2.3%) to find very-low-risk Lung-RADS 1/2 exams; 33.8% of negatives extended with no delayed cancers. Threshold transfer NLST→US clinical screening, exam-level, interval extension, no finite-sample guarantee, no recalibration budget. |
+| N4 | Suri et al. LungAI: AI biomarker that refines Lung-RADS v2022 triage. medRxiv 2026-11 | 10.64898/2026.11.09.26367662 | BACKGROUND (comparator) | Nodule malignancy classifier on NLST test split (prevalence 3.2%); a-priori cutpoints move patients along the Lung-RADS ladder. Lung-RADS comparison precedent; no shift, no guarantee. |
+| N5 | Kladny, Schölkopf, Koch et al. A critical perspective on finite-sample conformal prediction theory in medical applications. *Artif Intell Med* 2026 | 10.1016/j.artmed.2026.103462 | BACKGROUND (method) | Marginal guarantees hold for any n, but their practical value depends strongly on calibration-set size. Supports reporting calibration-conditional (high-probability) control for small m. |
+| N6 | Shahid. Site-conditional federated conformal risk control. arXiv 2026-06 | arXiv:2606.20115 | BACKGROUND (method) | Pooled CRC FNR control fails at 40% of institutions (brain tumour seg); shrinkage between local and pooled calibration. Analog for site-level validity. |
+| N7 | Su et al. Data expansion and local tuning for AI in pulmonary nodule screening. *Technol Health Care* 2026 | 10.1177/09287329261508375 | PARTIAL (low; transfer arm) | Local fine-tuning raised cross-centre accuracy 53.6%→85.4%, sensitivity 0.55→0.87. No sample-size curve, no calibration/guarantee. |
+| N8 | Chen et al. Malignancy prediction of small nodules in different populations using transfer learning on LDCT. *Diagnostics* 2025 | 10.3390/diagnostics15121460 | PARTIAL (low; transfer arm) | NLST ↔ Taiwan (CGH): 15–98% drop across populations, TL recovers AUC 0.90–0.97. Population shift + TL, no calibration or rule-out. |
+| N9 | Cai et al. Impact of localized fine tuning on segmentation and classification of lung nodules. *Front Oncol* 2023 | 10.3389/fonc.2023.1140635 | BACKGROUND (transfer arm) | LIDC baseline, fine-tuned with local external data (HB, XZ); improved external performance. |
+| N10 | Moon, Jin et al. StratCP: error-controlled decision policies for medical foundation models. medRxiv 2026-02 | 10.64898/2026.02.23.26346927 | BACKGROUND (method) | Stratified conformal selection with FDR control + deferral; not lung, no shift. |
+| N11 | Li et al. Performance of lung cancer prediction models for screening, incidental and biopsied nodules. *Radiol Artif Intell* 2025 | 10.1148/ryai.230506 | BACKGROUND (motivation) | 8 models × 9 cohorts; no single best model, performance depends on clinical setting (case-mix/prevalence). Discrimination only. |
+| N12 | Lee et al. Conformal prediction for molecular properties under label shift. arXiv 2026-08 | arXiv:2608.17678 | BACKGROUND (method) | Label-ratio-weighted conformal; same estimator family as our prevalence-weighted conformal. |
+
+Seen but not verifiable / not relevant: Mozafary, Reeves et al., *Sybil vs Lung-RADS* (JTO 2026 suppl., WCLC abstract
+MO14.06, 10.1016/j.jtho.2026.104387; no abstract text available — detection comparison, title only);
+Abdalla et al. "AI as a safety net … nodule follow-up" (Lung Cancer 2026, 10.1016/j.lungcan.2026.109186; no abstract,
+title is about follow-up alerts, not rule-out); Bressem & Kim RYAI editorial 10.1148/ryai.260529 (no abstract);
+LoRA-GRL cross-centre nodules (J Imaging 2026, 10.3390/jimaging12090461; verified: domain harmonisation, 264 patients,
+no calibration). No new paper uses DLCS for calibration, conformal or rule-out. No paper cites PeriKAN-Fusion yet.
+
+### Updated verdict: **GO-with-changes**
+
+No direct duplicate appeared since 2/12: still no paper sets a nodule/patient malignancy rule-out threshold with a
+finite-sample miss-rate guarantee, tests it under NLST→external screening shift, or uses DLCS for calibration/rule-out.
+Changes required before freeze:
+
+1. **Soften the method-novelty claim on the local-label budget.** "How many local cases restore a risk-control
+   guarantee after shift" (N1, CT segmentation) and "spend local labels on recalibration vs adaptation" (N2, LTT, VQA)
+   now exist as designs. Claim only: *first such analysis for lung-nodule malignancy rule-out under screening
+   population/prevalence shift*. Cite N1, N2, N6 in Methods/Discussion.
+2. **Soften the clinical claim on threshold transfer.** N3 already transfers NLST-calibrated Sybil/Brock low-risk
+   thresholds to a US clinical screening cohort (exam-level interval extension, empirical). Do not write "no study has
+   tested NLST-derived rule-out thresholds in a US clinical screening population"; write that prior transfers were
+   empirical, exam-level and without a finite-sample guarantee or recalibration budget. Cite N3 with Heuvelmans 2021
+   and Reeves 2026.
+3. **Small-m reporting.** Following N5 (and N1: CRC can look valid with 10–15 cases but has a heavy tail), report
+   calibration-conditional/high-probability control (LTT/RCPS-type bound) alongside marginal CRC for each m; prespecify
+   this.
+4. **Transfer-learning arm:** cite N7–N9 as evidence that local fine-tuning helps cross-site nodule malignancy, and
+   state that none measured calibration or a miss-rate guarantee vs m.
+5. Keep all 2/12 positioning (PeriKAN-Fusion still the closest malignancy-conformal paper; avoid "first conformal for
+   nodule malignancy"). Add N4 (LungAI) as a recent Lung-RADS-refinement comparator and N11 for setting dependence.
+6. Re-run `src/novelty_recheck.py` before submission (medRxiv/arXiv in this area are moving monthly).
