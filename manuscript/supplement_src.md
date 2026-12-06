@@ -10,8 +10,10 @@ Transfer of artificial intelligence rule-out thresholds for lung nodules between
 | Male | {{csg_sex_Male}} | {{fsg_sex_Male}} |
 | White | {{csg_race_Cauca}} | {{fsg_race_Cauca}} |
 | Black or African American | {{csg_race_Black}} | {{fsg_race_Black}} |
+| Other race | 1/3 | 0/3 |
 | GE scanner | {{csg_manufacturer_GE}} | {{fsg_manufacturer_GE}} |
 | Siemens scanner | {{csg_manufacturer_Sieme}} | {{fsg_manufacturer_Sieme}} |
+| Scanner not recorded | 0/1 | 0/1 |
 | One annotated nodule | {{csg_n_nodules_1}} | {{fsg_n_nodules_1}} |
 | Two or more annotated nodules | {{csg_n_nodules_>=2}} | {{fsg_n_nodules_>=2}} |
 

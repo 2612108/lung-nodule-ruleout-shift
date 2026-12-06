@@ -19,7 +19,7 @@ for i, (lab, g) in enumerate(rows):
         col = C[m] if i < 7 else "0.35"
         ax.errorbar(x, y, xerr=[[x - e[0]], [e[1] - x]], fmt=(MK[m] if i < 7 else "D"), color=col, ms=5, capsize=2, lw=1.2, label=LAB[m] if i == 0 else None)
 ax.axvline(5, ls="--", color="k", lw=1); ax.set_yticks([-i for i in range(len(rows))]); ax.set_yticklabels([r[0] for r in rows])
-ax.set_xlabel("Realized miss rate on DLCS (%)"); ax.errorbar([], [], xerr=[], fmt="D", color="0.35", label="Comparator"); ax.legend(frameon=False, loc="lower right"); ax.set_xlim(0, 40)
+ax.set_xlabel("Realized miss rate on DLCS (%)"); ax.errorbar([], [], xerr=[], fmt="D", color="0.35", label="Comparator"); ax.legend(frameon=False, loc="lower right"); ax.set_xlim(-1, 40)
 save(f, "Figure_1.png")
 # Fig 2 misses by size band and timing
 f, (a, b) = plt.subplots(1, 2, figsize=(9, 3.6)); bands = ["<6", "6–<8", "8–<15", "≥15"]; x = np.arange(4)

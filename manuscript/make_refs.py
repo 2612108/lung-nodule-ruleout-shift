@@ -8,7 +8,7 @@ DOIS = {
  'clopper': '10.1093/biomet/26.4.404', 'tripodai': '10.1136/bmj-2023-078378', 'claim': '10.1148/ryai.240300', 'finlayson': '10.1056/NEJMc2104626',
  'cr_ather': '10.1016/j.crad.2019.04.017', 'cr_chen': '10.1016/j.crad.2024.106788', 'cr_duerden': '10.1016/j.crad.2025.107135', 'cr_hare': '10.1016/j.crad.2026.107429',
  'cr_tolliday': '10.1016/j.crad.2022.09.006', 'cr_shelmerdine': '10.1016/j.crad.2024.05.018', 'efron': '10.1201/9780429246593', 'vovk': '10.1007/978-3-031-06649-8',
- 'baldwin': '10.1136/thoraxjnl-2019-214104', 'macmahon': '10.1148/radiol.2017161659',
+ 'baldwin': '10.1136/thoraxjnl-2019-214104', 'macmahon': '10.1148/radiol.2017161659', 'ltt': '10.1214/24-aoas1998', 'barber': '10.1214/23-aos2276', 'lrv11': '10.1148/radiol.2021203704', 'perikan': '10.3390/math14234407',
 }
 C = json.load(open('refs_cache.json')) if os.path.exists('refs_cache.json') else {}
 for k, d in DOIS.items():

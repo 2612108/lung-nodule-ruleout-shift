@@ -109,6 +109,9 @@ for mo, k in (("cnn", "c"), ("fmcib", "f")):
         z = w[f"lr{cat}"]; V[f"{k}lr{cat}m"] = f"{z['misses']}/{z['cancers']}"; V[f"{k}lr{cat}b"] = f"{z['downgraded']}/{z['benign']} ({pc(z['downgraded']/z['benign'])})"
     for cn, x_ in (("lungrads_le2", "lrd"), ("size_lt6", "sz6")):
         z = w[f"matched_resel_{cn}"]; V[f"{k}rs_{x_}"] = f"{pp(z['diff'])} percentage points (95% CI: {pp(z['ci'][0])} to {pp(z['ci'][1])})"
+
+WJ = json.load(open(f"{R}/w15_jitter.json")); js = [v["misses"] for k, v in WJ.items() if k != "(0, 0, 0)"]; V["jit"] = f"{min(js)}–{max(js)}"
+WS = json.load(open(f"{R}/w14_sizescore.json")); V["ss_box"] = WS["box"]["misses"]; V["ss_auto"] = WS["auto"]["misses"]; V["ss_t"] = f"{WS['box']['t_mm']:.1f}"
 def fill(t):
     def sub(mt):
         k = mt.group(1)
