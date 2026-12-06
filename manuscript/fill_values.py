@@ -33,7 +33,7 @@ for mo, k in (("cnn", "c"), ("fmcib", "f")):
         for kk, d in W8[mo]["R0_a0.05_subgroups"][g].items(): V[f"{k}sg_{g}_{kk[:5]}"] = f"{d['misses']}/{d['n_cancer']} ({pc(d['miss_rate'])})"
     for s in ("one_year_cancers", "excl_no_timing"): V[f"{k}sens_{s}"] = mr(W8[mo]["R0_a0.05_sensitivity"][s])
     LC = W5[mo]["0.05"]["learning_curves"]
-    for mm in ("200", "400", "600", "800"):
+    for mm in ("200", "300", "400", "600", "800"):
         for r in ("R4_local", "R4_pooled", "R1d", "R1e", "R1f"):
             x = LC[mm][r]; V[f"{k}lc_{r}_{mm}"] = pc(x["miss_mean"]); V[f"{k}lc_{r}_{mm}ro"] = pc(x["ruleout_mean"]); V[f"{k}lc_{r}_{mm}ok"] = pc(x["frac_ok"], 0)
     for x, r in (("lrd", "lungrads_le2"), ("sz6", "size_lt6")):
@@ -44,6 +44,32 @@ for mm in ("300", "400", "600", "800"):
         x = WB["learning_curves_a05"][mm][r]; V[f"r5_{r}_{mm}"] = pc(x["miss_mean"]); V[f"r5_{r}_{mm}ro"] = pc(x["ruleout_mean"])
 V.update(r5_auc_src=f"{WB['dlcs_auc_source_head']:.2f}", r5_auc_cv=f"{WB['luna25_cv_auc']:.2f}")
 V.update(w_med=f"{W8['cnn']['R3_a0.05']['w_median_target']:.2f}", w_p95=f"{W8['cnn']['R3_a0.05']['w_p95_target']:.1f}")
+
+W9 = json.load(open(f"{R}/w9_d4.json")); W10 = json.load(open(f"{R}/w10_review.json"))
+for mo, k in (("cnn", "c"), ("fmcib", "f")):
+    for a, ak in (("0.02", "2"), ("0.05", "5"), ("0.1", "10")):
+        sm = W9[mo][a]["summary"]
+        V[f"{k}d4A_{ak}"] = f"{min(sm['A_misses'])}–{max(sm['A_misses'])}"; V[f"{k}d4B_{ak}"] = f"{min(sm['B_misses'])}–{max(sm['B_misses'])}"
+        V[f"{k}d4A_{ak}r"] = f"{pcn(min(sm['A_misses'])/144)}–{pc(max(sm['A_misses'])/144)}"; V[f"{k}d4B_{ak}r"] = f"{pcn(min(sm['B_misses'])/144)}–{pc(max(sm['B_misses'])/144)}"
+        if sm["C_misses_range"]: V[f"{k}d4C_{ak}"] = f"{sm['C_misses_range'][0]}–{sm['C_misses_range'][1]}"
+        for v in ("A", "B"):
+            for i, x in enumerate(W9[mo][a][f"{v}_pooled_threshold_fold_scores" if v == "A" else f"{v}_fold_threshold_fold_scores"]):
+                V[f"{k}d4{v}_{ak}_{i}"] = f"{x['misses']} ({pc(x['miss_rate'])})"; V[f"{k}d4{v}_{ak}_{i}ro"] = pc(x["benign_ruleout"])
+    Q = W10[mo]
+    for g in ("all", "within_1y", "after_1y", "undated"): V[f"{k}o_{g}"] = f"{Q[g]['misses']}/{Q[g]['n']} ({pc(Q[g]['rate'])}; 95% CI: {ci(Q[g]['ci'])})"; V[f"{k}o_{g}p"] = P(Q[g]["p_vs_5"])
+    V[f"{k}ro_all"] = pc(Q["benign_ruleout_all"])
+    ml = Q["missed_by_lungrads"]; V[f"{k}ml2"] = ml.get("2", 0); V[f"{k}ml3"] = ml.get("3", 0); V[f"{k}ml4"] = sum(v for kk, v in ml.items() if kk.startswith("4"))
+    V[f"{k}nn1"] = f"{Q['miss_by_nnod']['1']['misses']}/{Q['miss_by_nnod']['1']['n']}"; V[f"{k}nn2"] = f"{Q['miss_by_nnod']['>=2']['misses']}/{Q['miss_by_nnod']['>=2']['n']}"
+    for nm in ("luna25", "dlcs"):
+        A_ = W10["auc"][f"{nm}_{mo}"]; V[f"{k}auc_{nm}"] = f"{A_[0]:.2f} ({A_[1]:.2f}–{A_[2]:.2f})"
+    V[f"{k}piem"] = f"{W5[mo]['0.05']['R1c']['pi_em']:.2f}"
+    for cal in ("calib_luna25", "calib_dlcs"):
+        V[f"{k}{cal}_int"] = f"{W4[mo][cal]['cal_intercept']:.2f}".replace("-", "−"); V[f"{k}{cal}_sl"] = f"{W4[mo][cal]['cal_slope']:.2f}"
+    for mm in ("200", "300", "400", "600", "800"):
+        x = W5[mo]["0.05"]["learning_curves"][mm]["R4_local"]; V[f"{k}lc_{mm}_p975"] = pc(x["miss_p975"]); V[f"{k}lc_{mm}_vso"] = pc(x["ruleout_vs_oracle"], 0); V[f"{k}lc_{mm}_bad"] = pc(1 - x["frac_ok"], 0)
+V["n_late"] = W10["n_late"]; V["n_undated"] = W10["n_undated"]
+q = W10["dlcs_dmax_q"]; V["dq"] = f"{q[1]:.1f} ({q[0]:.1f}–{q[2]:.1f})"; q = W10["luna_dmax_q"]; V["lq"] = f"{q[1]:.1f} ({q[0]:.1f}–{q[2]:.1f})"
+V["lmulti"] = pc(W10["luna_multi"]); V["dmulti"] = pc(W10["dlcs_multi"])
 def fill(t):
     def sub(mt):
         k = mt.group(1)

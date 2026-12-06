@@ -1,6 +1,6 @@
 # Supplementary material
 
-Do rule-out thresholds for artificial intelligence lung nodule scores transfer between screening populations? A prespecified external test
+Transfer of artificial intelligence rule-out thresholds for lung nodules between two screening cohorts: a prespecified external test
 
 **Table S1** Missed cancer patients by subgroup for the primary threshold (R0, α = 5%) on DLCS.
 
@@ -33,3 +33,36 @@ Values are missed/cancer patients (percentage). Subgroups are small; results are
 | 400 | {{r5_R5a_pool1_400}} / {{r5_R5a_pool1_400ro}} | {{r5_R5a_pool5_400}} / {{r5_R5a_pool5_400ro}} | {{r5_R5a_warm_400}} / {{r5_R5a_warm_400ro}} | {{r5_R4_half_source_400}} / {{r5_R4_half_source_400ro}} |
 | 600 | {{r5_R5a_pool1_600}} / {{r5_R5a_pool1_600ro}} | {{r5_R5a_pool5_600}} / {{r5_R5a_pool5_600ro}} | {{r5_R5a_warm_600}} / {{r5_R5a_warm_600ro}} | {{r5_R4_half_source_600}} / {{r5_R4_half_source_600ro}} |
 | 800 | {{r5_R5a_pool1_800}} / {{r5_R5a_pool1_800ro}} | {{r5_R5a_pool5_800}} / {{r5_R5a_pool5_800ro}} | {{r5_R5a_warm_800}} / {{r5_R5a_warm_800ro}} | {{r5_R4_half_source_800}} / {{r5_R4_half_source_800ro}} |
+
+**Table S4** Ensemble-matching analysis at α = 5%. DLCS was scored by the models of each cross-validation fold only (CNN: mean of three seeds; FMCIB: one probe). A, pooled LUNA25 threshold (as R0); B, threshold from that fold's LUNA25 cancers only.
+
+| Fold | CNN misses, A | CNN rule-out, A | CNN misses, B | CNN rule-out, B | FMCIB misses, A | FMCIB misses, B |
+|---|---|---|---|---|---|---|
+| 0 | {{cd4A_5_0}} | {{cd4A_5_0ro}} | {{cd4B_5_0}} | {{cd4B_5_0ro}} | {{fd4A_5_0}} | {{fd4B_5_0}} |
+| 1 | {{cd4A_5_1}} | {{cd4A_5_1ro}} | {{cd4B_5_1}} | {{cd4B_5_1ro}} | {{fd4A_5_1}} | {{fd4B_5_1}} |
+| 2 | {{cd4A_5_2}} | {{cd4A_5_2ro}} | {{cd4B_5_2}} | {{cd4B_5_2ro}} | {{fd4A_5_2}} | {{fd4B_5_2}} |
+| 3 | {{cd4A_5_3}} | {{cd4A_5_3ro}} | {{cd4B_5_3}} | {{cd4B_5_3ro}} | {{fd4A_5_3}} | {{fd4B_5_3}} |
+| 4 | {{cd4A_5_4}} | {{cd4A_5_4ro}} | {{cd4B_5_4}} | {{cd4B_5_4ro}} | {{fd4A_5_4}} | {{fd4B_5_4}} |
+
+Misses are number (percentage of 144 cancer patients); rule-out is among 722 benign patients. Single CNN checkpoints with the pooled threshold missed {{cd4C_5}} cancers.
+
+**Table S5** Reporting checklist (TRIPOD+AI and CLAIM; main items).
+
+| Item | Where reported |
+|---|---|
+| Title and abstract identify development and external test of a rule-out threshold | Title, Abstract |
+| Background, objectives, and prespecified hypotheses | Introduction; Methods, Study design and protocol |
+| Data sources, eligibility, dates, and patient flow | Methods, Data; Table 1 |
+| Outcome definitions and timing | Methods, Data; Results, Where the misses occurred |
+| Predictors and image input (patch, model inputs) | Methods, Models |
+| Model architecture, training, and selection | Methods, Models |
+| Sample size and power | Methods, Data; Discussion, limitations |
+| Missing data | No missing scores; undated cancers analysed separately |
+| Threshold selection and procedures | Methods, Rule-out procedures |
+| Performance measures and uncertainty | Methods, Statistical analysis |
+| Comparators | Methods, Comparators and endpoints |
+| Subgroup and sensitivity analyses | Results; Supplementary Tables S1–S4 |
+| Fairness (sex, race) | Supplementary Table S1 |
+| Limitations and generalizability | Discussion |
+| Code, protocol, and data availability | Data availability |
+| Funding and conflicts of interest | Declarations |
