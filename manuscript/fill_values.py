@@ -4,7 +4,7 @@ from scipy.stats import binomtest
 H = os.path.dirname(os.path.abspath(__file__)); R = f"{H}/../results"
 W4 = json.load(open(f"{R}/w4_transfer.json")); W5 = json.load(open(f"{R}/w5_recal.json")); W8 = json.load(open(f"{R}/w678.json"))
 WB = json.load(open(f"{R}/w5b_r5a.json")); AS = json.load(open(f"{R}/assemble.json")); REFS = json.load(open(f"{H}/refs.json"))
-FIX = {"Clinical Radiology": "Clin Radiol", "Foundations and Trends® in Machine Learning": "Found Trends Mach Learn", "CLOPPER CJ, PEARSON ES. THE USE OF CONFIDENCE OR FIDUCIAL LIMITS ILLUSTRATED IN THE CASE OF THE BINOMIAL": "Clopper CJ, Pearson ES. The use of confidence or fiducial limits illustrated in the case of the binomial", "TUSHAR FI": "Tushar FI", "W. Wille MM": "Wille MMW", "CHEST 2": "Chest 2", "Radiology: Artificial Intelligence": "Radiol Artif Intell", "Journal of Clinical Epidemiology": "J Clin Epidemiol", "Neural Computation": "Neural Comput", "The Clinician and Dataset Shift in Artificial Intelligence. N Engl J Med": "The clinician and dataset shift in artificial intelligence [letter]. N Engl J Med"}
+FIX = {"Clinical Radiology": "Clin Radiol", "Foundations and Trends® in Machine Learning": "Found Trends Mach Learn", "CLOPPER CJ, PEARSON ES. THE USE OF CONFIDENCE OR FIDUCIAL LIMITS ILLUSTRATED IN THE CASE OF THE BINOMIAL": "Clopper CJ, Pearson ES. The use of confidence or fiducial limits illustrated in the case of the binomial", "TUSHAR FI": "Tushar FI", "W. Wille MM": "Wille MMW", "CHEST 2": "Chest 2", "Clin Radiol 2022;77:e2": "Clin Radiol 2022;77:e2 [abstract]", "Radiology: Artificial Intelligence": "Radiol Artif Intell", "Journal of Clinical Epidemiology": "J Clin Epidemiol", "Neural Computation": "Neural Comput", "The Clinician and Dataset Shift in Artificial Intelligence. N Engl J Med": "The clinician and dataset shift in artificial intelligence [letter]. N Engl J Med"}
 for _k in REFS:
     for _a, _b in FIX.items(): REFS[_k] = REFS[_k].replace(_a, _b)
 def pc(x, nd=1): return f"{100 * x:.{nd}f}%"
@@ -67,7 +67,7 @@ for mo, k in (("cnn", "c"), ("fmcib", "f")):
         V[f"{k}{cal}_int"] = f"{W4[mo][cal]['cal_intercept']:.2f}".replace("-", "−"); V[f"{k}{cal}_sl"] = f"{W4[mo][cal]['cal_slope']:.2f}"
     for mm in ("200", "300", "400", "600", "800"):
         x = W5[mo]["0.05"]["learning_curves"][mm]["R4_local"]; V[f"{k}lc_{mm}_p975"] = pc(x["miss_p975"]); V[f"{k}lc_{mm}_vso"] = pc(x["ruleout_vs_oracle"], 0); V[f"{k}lc_{mm}_bad"] = pc(1 - x["frac_ok"], 0)
-V["n_late"] = W10["n_late"]; V["n_undated"] = W10["n_undated"]
+V["lrv10"] = 514; V["lrv11"] = f"{1099:,}"; V["n_late"] = W10["n_late"]; V["n_undated"] = W10["n_undated"]
 q = W10["dlcs_dmax_q"]; V["dq"] = f"{q[1]:.1f} ({q[0]:.1f}–{q[2]:.1f})"; q = W10["luna_dmax_q"]; V["lq"] = f"{q[1]:.1f} ({q[0]:.1f}–{q[2]:.1f})"
 V["lmulti"] = pc(W10["luna_multi"]); V["dmulti"] = pc(W10["dlcs_multi"])
 
@@ -100,6 +100,15 @@ for mo, k in (("cnn", "c"), ("fmcib", "f")):
             V[f"{k}{nm_}_5full"] = f"{src_['misses']} ({pc(src_['miss_rate'])}; {ci(src_['miss_ci'])})"
 for x_, r_ in (("lrd", "lungrads_le2"), ("sz6", "size_lt6")):
     d = W5["comparators"][r_]; V[f"{x_}full"] = f"{d['misses']} ({pc(d['miss_rate'])}; {ci(d['miss_ci'])})"
+
+W13 = json.load(open(f"{R}/w13_r3.json"))
+for mo, k in (("cnn", "c"), ("fmcib", "f")):
+    w = W13[mo]
+    for a, ak in (("0.02", "2"), ("0.05", "5"), ("0.1", "10")): V[f"{k}bb_{ak}"] = P(w[f"bb_{a}"]["p"])
+    for cat in ("3", "4"):
+        z = w[f"lr{cat}"]; V[f"{k}lr{cat}m"] = f"{z['misses']}/{z['cancers']}"; V[f"{k}lr{cat}b"] = f"{z['downgraded']}/{z['benign']} ({pc(z['downgraded']/z['benign'])})"
+    for cn, x_ in (("lungrads_le2", "lrd"), ("size_lt6", "sz6")):
+        z = w[f"matched_resel_{cn}"]; V[f"{k}rs_{x_}"] = f"{pp(z['diff'])} percentage points (95% CI: {pp(z['ci'][0])} to {pp(z['ci'][1])})"
 def fill(t):
     def sub(mt):
         k = mt.group(1)

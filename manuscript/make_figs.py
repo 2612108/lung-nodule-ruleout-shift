@@ -26,16 +26,16 @@ f, (a, b) = plt.subplots(1, 2, figsize=(9, 3.6)); bands = ["<6", "6–<8", "8–
 for j, m in enumerate(("cnn", "fmcib")):
     S = W8[m]["R0_a0.05_subgroups"]["size_band"]; r = [100 * S[k]["misses"] / S[k]["n_cancer"] for k in "0123"]
     a.bar(x + (j - .5) * .38, r, .36, color=C[m], hatch=HT[m], edgecolor="white", label=LAB[m])
-    for xi, k in zip(x, "0123"): a.text(xi + (j - .5) * .38, r[int(k)] + 1.5, f"{S[k]['misses']}/{S[k]['n_cancer']}", ha="center", va="bottom", fontsize=7, rotation=90)
-a.set_ylim(0, 95); a.set_xticks(x); a.set_xticklabels(bands); a.set_xlabel("Largest nodule (mm)"); a.set_ylabel("Missed cancer patients (%)"); a.set_title("(a)", loc="left"); a.legend(frameon=False)
+    for xi, k in zip(x, "0123"): a.text(xi + (j - .5) * .38, r[int(k)] + 1.5, f"{S[k]['misses']}/{S[k]['n_cancer']}", ha="center", va="bottom", fontsize=8, rotation=90, bbox=dict(facecolor="white", edgecolor="none", pad=0.5))
+a.set_ylim(0, 95); a.axhline(5, ls="--", color="k", lw=.8, zorder=0); a.set_xticks(x); a.set_xticklabels(bands); a.set_xlabel("Largest nodule (mm)"); a.set_ylabel("Missed cancer patients (%)"); a.set_title("(a)", loc="left"); a.legend(frameon=False)
 cats = ["≤1 year", ">1 year", "No date"]; x = np.arange(3)
 for j, m in enumerate(("cnn", "fmcib")):
     s = W8[m]["R0_a0.05_sensitivity"]; o, t = s["one_year_cancers"], s["excl_no_timing"]; al = W4[m]["R0_a0.05"]
     mis = [o["misses"], t["misses"] - o["misses"], al["misses"] - t["misses"]]; n = [o["n_cancer"], t["n_cancer"] - o["n_cancer"], al["n_cancer"] - t["n_cancer"]]
     r = [100 * p / q for p, q in zip(mis, n)]; b.bar(x + (j - .5) * .38, r, .36, color=C[m], hatch=HT[m], edgecolor="white")
-    for xi in range(3): b.text(xi + (j - .5) * .38, r[xi] + 1.5, f"{mis[xi]}/{n[xi]}", ha="center", va="bottom", fontsize=7, rotation=90)
+    for xi in range(3): b.text(xi + (j - .5) * .38, r[xi] + 1.5, f"{mis[xi]}/{n[xi]}", ha="center", va="bottom", fontsize=8, rotation=90, bbox=dict(facecolor="white", edgecolor="none", pad=0.5))
 b.set_ylim(0, 52); b.set_xticks(x); b.set_xticklabels(cats); b.set_xlabel("Time from scan to diagnosis"); b.set_title("(b)", loc="left")
-for ax_ in (a, b): ax_.axhline(5, ls="--", color="k", lw=.8)
+b.axhline(5, ls="--", color="k", lw=.8, zorder=0)
 save(f, "Figure_2.png")
 # Fig 3 learning curves CNN
 LC = W5["cnn"]["0.05"]["learning_curves"]; ms = sorted(LC, key=int); mx = [int(k) for k in ms]
