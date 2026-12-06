@@ -30,6 +30,10 @@ Values are missed/cancer patients (percentage). Subgroups are small; results are
 
 | m | Pooled head (weight 1) | Pooled head (weight 5) | Penalized head | Threshold only |
 |---|---|---|---|---|
+| 50 | {{r5_R5a_pool1_50}} / {{r5_R5a_pool1_50ro}} | {{r5_R5a_pool5_50}} / {{r5_R5a_pool5_50ro}} | {{r5_R5a_warm_50}} / {{r5_R5a_warm_50ro}} | {{r5_R4_half_source_50}} / {{r5_R4_half_source_50ro}} |
+| 100 | {{r5_R5a_pool1_100}} / {{r5_R5a_pool1_100ro}} | {{r5_R5a_pool5_100}} / {{r5_R5a_pool5_100ro}} | {{r5_R5a_warm_100}} / {{r5_R5a_warm_100ro}} | {{r5_R4_half_source_100}} / {{r5_R4_half_source_100ro}} |
+| 200 | {{r5_R5a_pool1_200}} / {{r5_R5a_pool1_200ro}} | {{r5_R5a_pool5_200}} / {{r5_R5a_pool5_200ro}} | {{r5_R5a_warm_200}} / {{r5_R5a_warm_200ro}} | {{r5_R4_half_source_200}} / {{r5_R4_half_source_200ro}} |
+| 300 | {{r5_R5a_pool1_300}} / {{r5_R5a_pool1_300ro}} | {{r5_R5a_pool5_300}} / {{r5_R5a_pool5_300ro}} | {{r5_R5a_warm_300}} / {{r5_R5a_warm_300ro}} | {{r5_R4_half_source_300}} / {{r5_R4_half_source_300ro}} |
 | 400 | {{r5_R5a_pool1_400}} / {{r5_R5a_pool1_400ro}} | {{r5_R5a_pool5_400}} / {{r5_R5a_pool5_400ro}} | {{r5_R5a_warm_400}} / {{r5_R5a_warm_400ro}} | {{r5_R4_half_source_400}} / {{r5_R4_half_source_400ro}} |
 | 600 | {{r5_R5a_pool1_600}} / {{r5_R5a_pool1_600ro}} | {{r5_R5a_pool5_600}} / {{r5_R5a_pool5_600ro}} | {{r5_R5a_warm_600}} / {{r5_R5a_warm_600ro}} | {{r5_R4_half_source_600}} / {{r5_R4_half_source_600ro}} |
 | 800 | {{r5_R5a_pool1_800}} / {{r5_R5a_pool1_800ro}} | {{r5_R5a_pool5_800}} / {{r5_R5a_pool5_800ro}} | {{r5_R5a_warm_800}} / {{r5_R5a_warm_800ro}} | {{r5_R4_half_source_800}} / {{r5_R4_half_source_800ro}} |
@@ -66,3 +70,29 @@ Misses are number (percentage of 144 cancer patients); rule-out is among 722 ben
 | Limitations and generalizability | Discussion |
 | Code, protocol, and data availability | Data availability |
 | Funding and conflicts of interest | Declarations |
+
+**Table S6** Status of each analysis.
+
+| Analysis | Status |
+|---|---|
+| R0 at α = 5% for the CNN (primary endpoint); α = 2% and 10%; FMCIB | Prespecified (protocol v1) |
+| R0-PAC, R1a–f, R2, R3, R4, oracle | Prespecified |
+| Lung-RADS ≤2 and size <6 mm comparators with matched-miss bootstrap | Prespecified |
+| One-year outcome, dated-cancer outcome, all-benign denominator | Prespecified sensitivity analyses |
+| Subgroups (sex, race, manufacturer, Lung-RADS version, size band, nodule count) | Prespecified, descriptive |
+| R5a probe retraining (pooled weight 1 and 5, penalized) | Amendment before analysis |
+| Ensemble-matched re-scoring (fold-specific and single-checkpoint) | Prespecified as decision D4; single-checkpoint analysis post hoc |
+| Automatic size on DLCS and size × timing table | Post hoc (internal review) |
+| Combined Lung-RADS and model rule; Lung-RADS ≥3 subgroup | Post hoc (internal review) |
+| 7.5% tolerance for local draws; AUC confidence intervals | Post hoc |
+
+No decision rule for declaring the FMCIB threshold valid was prespecified; FMCIB results are secondary.
+
+**Table S7** Cancer patients by largest nodule size and time from scan to diagnosis (box size, prespecified; automatic size in brackets).
+
+| Largest nodule | ≤1 year | >1 year | No date |
+|---|---|---|---|
+| <6 mm | {{txb01}} [{{txa01}}] | {{txb0l}} [{{txa0l}}] | {{txb0u}} [{{txa0u}}] |
+| 6 to <8 mm | {{txb11}} [{{txa11}}] | {{txb1l}} [{{txa1l}}] | {{txb1u}} [{{txa1u}}] |
+| 8 to <15 mm | {{txb21}} [{{txa21}}] | {{txb2l}} [{{txa2l}}] | {{txb2u}} [{{txa2u}}] |
+| ≥15 mm | {{txb31}} [{{txa31}}] | {{txb3l}} [{{txa3l}}] | {{txb3u}} [{{txa3u}}] |

@@ -5,10 +5,11 @@ class-conditional quantile with the test-point weight bound (Tibshirani et al. 2
 W8: R0 (alpha 5%) miss / benign rule-out by subgroup (sex, race White/Black, manufacturer GE/Siemens, Lung-RADS version,
 size band, 1 vs >=2 nodules) and sensitivity analyses (1-year cancers; excluding labelled patients without timing;
 benign denominator = all benign). Descriptive. -> results/w678.json"""
+import os
 import json, numpy as np, pandas as pd
 from scipy.stats import beta
 from sklearn.linear_model import LogisticRegression
-L = pd.read_csv('data/luna25_patient.csv'); D = pd.read_csv('data/dlcs_patient.csv')
+L = pd.read_csv('data/luna25_patient.csv'); D = pd.read_csv(os.environ.get('DLCS_CSV', 'data/dlcs_patient.csv'))
 info = pd.read_csv('/media/smart/LUNG_HDD1/duke/DLCSD24_CT_ImageInfo_v1.csv', usecols=['patient-id', 'Manufacturer']).drop_duplicates('patient-id')
 D = D.merge(info, on='patient-id', how='left'); D['mfr'] = D.Manufacturer.fillna('').str.upper().map(lambda s: 'GE' if 'GE' in s else ('Siemens' if 'SIEMENS' in s else 'Other'))
 yD = D.y.values.astype(int); BEN = ((D.y == 0) & (D.fu1y == 'Yes')).values
@@ -48,7 +49,7 @@ for mod in ['cnn', 'fmcib']:
     keep = ~((D.y == 1) & (D.dx == 'none')).values; SENS['excl_no_timing'] = ev(ro0[keep], yD[keep], BEN[keep])
     SENS['benign_all'] = ev(ro0, yD, (D.y == 0).values)
     R['R0_a0.05_subgroups'] = SG; R['R0_a0.05_sensitivity'] = SENS; out[mod] = R
-json.dump(out, open('results/w678.json', 'w'), indent=1)
+json.dump(out, open(os.environ.get('W678_OUT', 'results/w678.json'), 'w'), indent=1)
 for mod in out:
     print(mod, {k: (v['overall']['misses'], round(v['overall']['benign_ruleout'], 3)) for k, v in out[mod].items() if k.startswith(('R2', 'R3'))})
     print(' sens', {k: (v['misses'], v['n_cancer'], round(v['benign_ruleout'], 3)) for k, v in out[mod]['R0_a0.05_sensitivity'].items()})

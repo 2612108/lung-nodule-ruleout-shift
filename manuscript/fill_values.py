@@ -4,7 +4,7 @@ from scipy.stats import binomtest
 H = os.path.dirname(os.path.abspath(__file__)); R = f"{H}/../results"
 W4 = json.load(open(f"{R}/w4_transfer.json")); W5 = json.load(open(f"{R}/w5_recal.json")); W8 = json.load(open(f"{R}/w678.json"))
 WB = json.load(open(f"{R}/w5b_r5a.json")); AS = json.load(open(f"{R}/assemble.json")); REFS = json.load(open(f"{H}/refs.json"))
-FIX = {"Clinical Radiology": "Clin Radiol", "Foundations and Trends® in Machine Learning": "Found Trends Mach Learn", "CLOPPER CJ, PEARSON ES. THE USE OF CONFIDENCE OR FIDUCIAL LIMITS ILLUSTRATED IN THE CASE OF THE BINOMIAL": "Clopper CJ, Pearson ES. The use of confidence or fiducial limits illustrated in the case of the binomial", "TUSHAR FI": "Tushar FI", "W. Wille MM": "Wille MMW", "CHEST 2": "Chest 2"}
+FIX = {"Clinical Radiology": "Clin Radiol", "Foundations and Trends® in Machine Learning": "Found Trends Mach Learn", "CLOPPER CJ, PEARSON ES. THE USE OF CONFIDENCE OR FIDUCIAL LIMITS ILLUSTRATED IN THE CASE OF THE BINOMIAL": "Clopper CJ, Pearson ES. The use of confidence or fiducial limits illustrated in the case of the binomial", "TUSHAR FI": "Tushar FI", "W. Wille MM": "Wille MMW", "CHEST 2": "Chest 2", "Radiology: Artificial Intelligence": "Radiol Artif Intell", "Journal of Clinical Epidemiology": "J Clin Epidemiol", "Neural Computation": "Neural Comput", "The Clinician and Dataset Shift in Artificial Intelligence. N Engl J Med": "The clinician and dataset shift in artificial intelligence [letter]. N Engl J Med"}
 for _k in REFS:
     for _a, _b in FIX.items(): REFS[_k] = REFS[_k].replace(_a, _b)
 def pc(x, nd=1): return f"{100 * x:.{nd}f}%"
@@ -12,7 +12,7 @@ def pcn(x, nd=1): return f"{100 * x:.{nd}f}"
 def ci(c): return f"{pcn(c[0])}–{pcn(c[1])}%"
 def mr(d): return f"{d['misses']}/{d.get('n_cancer', 144)} ({pc(d['miss_rate'])}; 95% CI: {ci(d['miss_ci'])})"
 def mrs(d): return f"{d['misses']} ({pc(d['miss_rate'])})"
-def P(p): return "< .001" if p < .001 else f"{p:.2f}" if p >= .01 else f"{p:.3f}"
+def P(p): return "< .001" if p < .001 else ("= " + (f"{p:.2f}" if p >= .01 else f"{p:.3f}").lstrip("0"))
 def pp(x): return f"{100 * x:+.1f}".replace("-", "−")
 V = {}
 m = W4["meta"]; V.update(nL=f"{m['n_luna25']:,}", cL=m["cancers_luna25"], pL=pc(m["prev_luna25"]), nD=f"{m['n_dlcs']:,}", cD=m["cancers_dlcs"], pD=pc(m["prev_dlcs"]), bD=m["benign_fu1y"])
@@ -70,6 +70,36 @@ for mo, k in (("cnn", "c"), ("fmcib", "f")):
 V["n_late"] = W10["n_late"]; V["n_undated"] = W10["n_undated"]
 q = W10["dlcs_dmax_q"]; V["dq"] = f"{q[1]:.1f} ({q[0]:.1f}–{q[2]:.1f})"; q = W10["luna_dmax_q"]; V["lq"] = f"{q[1]:.1f} ({q[0]:.1f}–{q[2]:.1f})"
 V["lmulti"] = pc(W10["luna_multi"]); V["dmulti"] = pc(W10["dlcs_multi"])
+
+W11 = json.load(open(f"{R}/w11_autosize.json")); W12 = json.load(open(f"{R}/w12_combined.json")); W8A = json.load(open(f"{R}/w678_autosize.json"))
+x = W11["size_lt6_auto"]; V["sz6a"] = mr(dict(x, n_cancer=144)); V["sz6aro"] = pc(x["benign_ruleout"]); q = W11["dlcs_auto_q"]; V["daq"] = f"{q[1]:.1f} ({q[0]:.1f}–{q[2]:.1f})"; V["corr_ba"] = f"{W11['corr_box_auto']:.2f}"
+for mo, k in (("cnn", "c"), ("fmcib", "f")):
+    x = W11[f"{mo}_matched_size_auto"]; V[f"{k}m_sz6ad"] = f"{pp(x['diff'])} percentage points (95% CI: {pp(x['ci'][0])} to {pp(x['ci'][1])})"
+    for r in ("R2", "R3"): o = W8A[mo][f"{r}_a0.05"]["overall"]; V[f"{k}{r}a_5"] = mrs(o); V[f"{k}{r}a_5ro"] = pc(o["benign_ruleout"])
+    sb = W8A[mo]["R0_a0.05_subgroups"]["size_band"]; V[f"{k}sza0"] = f"{sb['0']['misses']}/{sb['0']['n_cancer']}"
+    w = W12[mo]; V[f"{k}comb"] = f"{w['combined']['misses']} ({pc(w['combined']['misses']/144)})"; V[f"{k}combro"] = pc(w["combined"]["benign_ruleout"])
+    z = w["within_lr3plus"]; V[f"{k}l3m"] = f"{z['added_misses']}/{z['cancers']} ({pc(z['added_misses']/z['cancers'])}; 95% CI: {ci(z['miss_ci'])})"; V[f"{k}l3b"] = f"{z['benign_downgraded']}/{z['benign']} ({pc(z['benign_downgraded']/z['benign'])}; 95% CI: {ci(z['benign_ci'])})"
+    z = w["dated_cohort"]; V[f"{k}dat"] = f"{z['misses']}/{z['n']} ({pc(z['misses']/z['n'])}; 95% CI: {ci(z['ci'])})"
+    for a, ak in (("0.05", "5"),):
+        for v_ in ("A", "B"):
+            mi = W9[mo][a]["summary"][f"{v_}_misses"]; V[f"{k}d4{v_}_{ak}r2"] = f"{min(mi)}–{max(mi)} ({pcn(min(mi)/144)}–{pc(max(mi)/144)})"
+    for mm in ("50", "100", "200"):
+        x = WB["learning_curves_a05"][mm]["R5a_pool1"]; V[f"r5_{mm}ro"] = pc(x["ruleout_mean"])
+for r_, tm in (("box", "b"), ("auto", "a")):
+    T = W11[f"timing_x_size_{r_}"]
+    for b in "0123":
+        for t_, tk in (("<=1y", "1"), (">1y", "l"), ("undated", "u")): V[f"tx{tm}{b}{tk}"] = T.get(b, {}).get(t_, 0)
+for mm in ("50", "100", "200", "300", "400", "600", "800"):
+    for r in ("R5a_pool1", "R5a_pool5", "R5a_warm", "R4_half_source"):
+        x = WB["learning_curves_a05"][mm][r]; V[f"r5_{r}_{mm}"] = pc(x["miss_mean"]); V[f"r5_{r}_{mm}ro"] = pc(x["ruleout_mean"])
+    x = W5["cnn"]["0.05"]["learning_curves"][mm]["R4_pooled"]; V[f"clc_pool_{mm}"] = pc(x["miss_mean"])
+for mo, k in (("cnn", "c"), ("fmcib", "f")):
+    for a, ak in (("0.05", "5"),):
+        d = W4[mo][f"R0_a{a}"]; V[f"{k}R0_{ak}full"] = f"{d['misses']} ({pc(d['miss_rate'])}; {ci(d['miss_ci'])})"
+        for nm_, src_ in (("R1b", W5[mo][a]["R1b"]), ("R1c", W5[mo][a]["R1c"]), ("OR", W4[mo]["oracle_a0.05"]), ("PAC", W4[mo]["R0PAC_a0.05"]), ("R2", W8[mo]["R2_a0.05"]["overall"]), ("R3", W8[mo]["R3_a0.05"]["overall"])):
+            V[f"{k}{nm_}_5full"] = f"{src_['misses']} ({pc(src_['miss_rate'])}; {ci(src_['miss_ci'])})"
+for x_, r_ in (("lrd", "lungrads_le2"), ("sz6", "size_lt6")):
+    d = W5["comparators"][r_]; V[f"{x_}full"] = f"{d['misses']} ({pc(d['miss_rate'])}; {ci(d['miss_ci'])})"
 def fill(t):
     def sub(mt):
         k = mt.group(1)

@@ -42,8 +42,8 @@ LC = W5["cnn"]["0.05"]["learning_curves"]; ms = sorted(LC, key=int); mx = [int(k
 f, (a, b) = plt.subplots(1, 2, figsize=(8, 3.4))
 for r, lab, st in (("R4_local", "R4 local conformal", "-o"), ("R4_pooled", "R4 pooled", "-s"), ("R1d", "R1d intercept", "--^"), ("R1e", "R1e intercept+slope", "--v"), ("R1f", "R1f Platt", "--d")):
     a.plot(mx, [100 * LC[k][r]["miss_mean"] for k in ms], st, ms=4, label=lab); b.plot(mx, [100 * LC[k][r]["ruleout_mean"] for k in ms], st, ms=4)
-a.fill_between(mx, [100 * LC[k]["R4_local"]["miss_p025"] for k in ms], [100 * LC[k]["R4_local"]["miss_p975"] for k in ms], color="C0", alpha=.15, lw=0)
+a.fill_between(mx, [100 * LC[k]["R4_local"]["miss_p025"] for k in ms], [100 * LC[k]["R4_local"]["miss_p975"] for k in ms], color="C0", alpha=.15, lw=0, label="R4 local, 2.5–97.5th percentile")
 a.axhline(5, ls="--", color="k", lw=.8); b.axhline(100 * W4["cnn"]["oracle_a0.05"]["benign_ruleout"], ls=":", color="k", lw=.8); b.text(mx[-1], 100 * W4["cnn"]["oracle_a0.05"]["benign_ruleout"] + 2, "oracle", ha="right", fontsize=8)
 a.set_xlabel("Local labelled patients (m)"); b.set_xlabel("Local labelled patients (m)"); a.set_ylabel("Mean held-out miss rate (%)"); b.set_ylabel("Mean benign rule-out (%)")
-a.set_title("(a)", loc="left"); b.set_title("(b)", loc="left"); f.legend(*a.get_legend_handles_labels(), frameon=False, fontsize=8, ncol=5, loc="lower center", bbox_to_anchor=(0.5, -0.08))
+a.set_title("(a)", loc="left"); b.set_title("(b)", loc="left"); f.legend(*a.get_legend_handles_labels(), frameon=False, fontsize=8, ncol=3, loc="lower center", bbox_to_anchor=(0.5, -0.14))
 save(f, "Figure_3.png"); print(sorted(os.listdir(O)))
