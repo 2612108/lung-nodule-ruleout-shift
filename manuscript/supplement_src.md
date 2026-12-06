@@ -61,7 +61,7 @@ Misses are number (percentage of 144 cancer patients); rule-out is among 722 ben
 | Predictors and image input (patch, model inputs) | Methods, Models |
 | Model architecture, training, and selection | Methods, Models |
 | Sample size and power | Methods, Data; Discussion, limitations |
-| Missing data | No missing scores; undated cancers analysed separately |
+| Missing data | No missing scores; undated cancers analyzed separately |
 | Threshold selection and procedures | Methods, Rule-out procedures |
 | Performance measures and uncertainty | Methods, Statistical analysis |
 | Comparators | Methods, Comparators and endpoints |
