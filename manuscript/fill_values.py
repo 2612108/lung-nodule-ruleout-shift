@@ -1,5 +1,6 @@
 """Bài 8: fill {{key}} placeholders and [@key] citations in *_src.md from results/*.json and refs.json (Vancouver, numbered by first appearance)."""
 import json, re, os
+from scipy.stats import binomtest
 H = os.path.dirname(os.path.abspath(__file__)); R = f"{H}/../results"
 W4 = json.load(open(f"{R}/w4_transfer.json")); W5 = json.load(open(f"{R}/w5_recal.json")); W8 = json.load(open(f"{R}/w678.json"))
 WB = json.load(open(f"{R}/w5b_r5a.json")); AS = json.load(open(f"{R}/assemble.json")); REFS = json.load(open(f"{H}/refs.json"))
@@ -11,14 +12,14 @@ def pcn(x, nd=1): return f"{100 * x:.{nd}f}"
 def ci(c): return f"{pcn(c[0])}–{pcn(c[1])}%"
 def mr(d): return f"{d['misses']}/{d.get('n_cancer', 144)} ({pc(d['miss_rate'])}; 95% CI: {ci(d['miss_ci'])})"
 def mrs(d): return f"{d['misses']} ({pc(d['miss_rate'])})"
-def P(p): return "<.001" if p < .001 else f"{p:.2f}" if p >= .01 else f"{p:.3f}"
+def P(p): return "< .001" if p < .001 else f"{p:.2f}" if p >= .01 else f"{p:.3f}"
 def pp(x): return f"{100 * x:+.1f}".replace("-", "−")
 V = {}
 m = W4["meta"]; V.update(nL=f"{m['n_luna25']:,}", cL=m["cancers_luna25"], pL=pc(m["prev_luna25"]), nD=f"{m['n_dlcs']:,}", cD=m["cancers_dlcs"], pD=pc(m["prev_dlcs"]), bD=m["benign_fu1y"])
 V.update(aucL_cnn=f"{AS['luna25']['auc_cnn']:.2f}", aucL_fm=f"{AS['luna25']['auc_fmcib']:.2f}", aucD_cnn=f"{AS['dlcs']['auc_cnn']:.2f}", aucD_fm=f"{AS['dlcs']['auc_fmcib']:.2f}", c1y=AS["dlcs"]["cancer_1y"])
 for mo, k in (("cnn", "c"), ("fmcib", "f")):
     for a, ak in (("0.02", "2"), ("0.05", "5"), ("0.1", "10")):
-        d = W4[mo][f"R0_a{a}"]; V[f"{k}R0_{ak}"] = mr(d); V[f"{k}R0_{ak}s"] = mrs(d); V[f"{k}R0_{ak}ro"] = pc(d["benign_ruleout"]); V[f"{k}R0_{ak}p"] = P(d["p_exceed_5"])
+        d = W4[mo][f"R0_a{a}"]; V[f"{k}R0_{ak}"] = mr(d); V[f"{k}R0_{ak}s"] = mrs(d); V[f"{k}R0_{ak}ro"] = pc(d["benign_ruleout"]); V[f"{k}R0_{ak}p"] = P(d["p_exceed_5"]); V[f"{k}R0_{ak}pa"] = P(binomtest(d["misses"], d["n_cancer"], float(a), alternative="greater").pvalue)
         V[f"{k}R0_{ak}roL"] = pc(d["luna25_ruleout"]); V[f"{k}R0_{ak}npv"] = pc(d["npv"]); V[f"{k}R0_{ak}t"] = f"{d['t']:.3f}"
         d = W4[mo][f"R0PAC_a{a}"]; V[f"{k}PAC_{ak}"] = mrs(d); V[f"{k}PAC_{ak}ro"] = pc(d["benign_ruleout"])
         d = W4[mo][f"oracle_a{a}"]; V[f"{k}OR_{ak}"] = mrs(d); V[f"{k}OR_{ak}ro"] = pc(d["benign_ruleout"])

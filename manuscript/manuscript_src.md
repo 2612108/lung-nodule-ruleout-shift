@@ -4,19 +4,19 @@ Quang-Tuyen Lai^a^, Thanh-Nghia Nguyen^a,*^
 
 ^a^ Faculty of Electrical and Electronics Engineering, Ho Chi Minh City University of Technology and Engineering, 1 Vo Van Ngan Street, Thu Duc, Ho Chi Minh City 700000, Vietnam
 
-*Corresponding author: Thanh-Nghia Nguyen, nghiant@hcmute.edu.vn
+Corresponding author: Thanh-Nghia Nguyen, nghiant@hcmute.edu.vn
 
 ## Abstract
 
 AIM: To test whether an artificial intelligence (AI) rule-out threshold for lung nodule malignancy, set to miss at most 5% of cancers in one screening population, keeps this miss rate in another population, and how much local data are needed to repair it.
 
-MATERIALS AND METHODS: In this retrospective study, the protocol was frozen before any external analysis. Two frozen models, a three-dimensional convolutional neural network (CNN) and a foundation-model probe, were developed on LUNA25 (National Lung Screening Trial; {{nL}} patients, {{cL}} cancers). Patient-level thresholds were set with conformal prediction and tested on the Duke Lung Cancer Screening dataset ({{nD}} patients, {{cD}} cancers). Repair strategies with and without local labels were compared with Lung-RADS category 2 or lower.
+MATERIALS AND METHODS: The protocol was frozen before external analysis. Two frozen models, a three-dimensional convolutional neural network (CNN) and a foundation-model probe, were developed on LUNA25 (National Lung Screening Trial; {{nL}} patients, {{cL}} cancers). Patient-level thresholds were set with conformal prediction and tested on the Duke Lung Cancer Screening dataset ({{nD}} patients, {{cD}} cancers). Repair strategies with and without local labels were compared with Lung-RADS category 2 or lower.
 
-RESULTS: The CNN threshold missed {{cR0_5}} cancers, above the 5% target (P{{cR0_5p}}). The foundation-model threshold missed {{fR0_5}}. CNN misses were concentrated in nodules smaller than 6 mm ({{csz0}}) and in cancers diagnosed later than 1 year; for cancers diagnosed within 1 year, it missed {{csens_one_year_cancers}}. Prevalence correction of predicted probabilities increased misses. Local recalibration restored the target only with 400–600 labelled patients, and head retraining added nothing. At the same miss count, both models ruled out fewer benign patients than Lung-RADS 2 or lower (CNN {{cm_lrdd}}).
+RESULTS: The CNN threshold missed {{cR0_5}} cancers, above the 5% target (P {{cR0_5p}}). The foundation-model threshold missed {{fR0_5}} (not significantly above 5%). CNN misses were concentrated in nodules smaller than 6 mm ({{csz0}}) and in cancers diagnosed later than 1 year; for cancers diagnosed within 1 year, it missed {{csens_one_year_cancers}}. Prevalence correction of predicted probabilities increased misses. Local recalibration restored the target only with 400–600 labelled patients, and head retraining added nothing. At the same miss count, both models ruled out fewer benign patients than Lung-RADS 2 or lower (CNN {{cm_lrdd}}).
 
 CONCLUSION: A rule-out threshold from one screening population did not reliably transfer to another. Sites should verify the miss rate locally before use.
 
-Keywords: Lung neoplasms; Early detection of cancer; Artificial intelligence; Calibration; Validation study
+Keywords: Lung neoplasms; Mass screening; Artificial intelligence; Calibration; Validation study
 
 ## Introduction
 
@@ -71,7 +71,7 @@ DLCS patients were older than LUNA25 patients and had a lower cancer prevalence 
 
 ### Primary endpoint
 
-The CNN R0 threshold at α = 5% missed {{cR0_5}} DLCS cancers (P{{cR0_5p}}; Table 2, Fig 1). The guarantee was therefore violated. It ruled out {{cR0_5ro}} of benign patients, against {{cR0_5roL}} of LUNA25 benign patients. At α = 2% and 10%, the CNN missed {{cR0_2s}} and {{cR0_10s}} cancers. The FMCIB R0 threshold kept the target at α = 5% ({{fR0_5}}; P = {{fR0_5p}}) and ruled out {{fR0_5ro}} of benign patients. At α = 10%, it missed {{fR0_10s}} cancers (P{{fR0_10p}}). The R0-PAC threshold reduced the CNN misses only to {{cPAC_5}}.
+The CNN R0 threshold at α = 5% missed {{cR0_5}} DLCS cancers (P {{cR0_5p}}; Table 2, Fig 1). The guarantee was therefore violated. It ruled out {{cR0_5ro}} of benign patients, against {{cR0_5roL}} of LUNA25 benign patients. At α = 2% and 10%, the CNN missed {{cR0_2s}} (P = {{cR0_2pa}}) and {{cR0_10s}} (P {{cR0_10pa}}) cancers, each tested against its own nominal level. For the FMCIB R0 threshold, the miss rate at α = 5% was {{fR0_5}} (P = {{fR0_5p}}), so a violation was not shown, although the interval does not exclude a miss rate near 10%. It ruled out {{fR0_5ro}} of benign patients. At α = 10%, it missed {{fR0_10s}} cancers (P = {{fR0_10pa}}). The R0-PAC threshold reduced the CNN misses only to {{cPAC_5}}.
 
 ### Where the misses occurred
 
@@ -93,7 +93,7 @@ Lung-RADS category 2 or lower missed {{lrd}} cancers and ruled out {{lrdro}} of 
 
 ## Discussion
 
-In this prespecified external test, a conformal rule-out threshold for nodule malignancy did not reliably keep its miss rate in a new screening population. The CNN threshold missed about three times the nominal rate. The FMCIB threshold held at α = 5% but not at α = 10%. A guarantee that holds for one model and one level, and fails for another, cannot be assumed at a new site.
+In this prespecified external test, a conformal rule-out threshold for nodule malignancy did not reliably keep its miss rate in a new screening population. The CNN threshold missed about three times the nominal rate. For the FMCIB threshold, a violation was not shown at any level, but the confidence intervals were wide. A guarantee that fails for one of two models cannot be assumed at a new site.
 
 The pattern of misses points to a change in case mix, not only in prevalence. A miss-rate threshold set on cancer patients does not depend on prevalence. The CNN still failed, so the cancers themselves differed. Most missed cancers had a largest nodule smaller than 6 mm, and many were diagnosed more than 1 year after the scan. For such cancers, the annotated nodule may not be the lesion that later became cancer. For cancers diagnosed within 1 year, the CNN miss rate was close to 5%. The meaning of "cancer" in the label therefore changes what a rule-out guarantee means. Sites should define the target outcome before they check a threshold.
 

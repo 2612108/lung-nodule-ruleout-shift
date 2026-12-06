@@ -113,12 +113,6 @@ def manuscript():
             key = m.group(1)[0] + m.group(2)
             if key in done: continue
             done.add(key)
-            if key[0] == "T" and m.group(2) in tab:
-                cap, (rows, notes) = tab[m.group(2)]; para(d, cap, keep=True); table(d, rows, notes)
-            elif key[0] == "F" and m.group(2) in fig:
-                f = f"{H}/{FIGS[m.group(2)]}"
-                if os.path.exists(f): d.add_picture(f, width=Cm(16)); d.paragraphs[-1].paragraph_format.keep_with_next = True
-                q = para(d, fig[m.group(2)])
     d = Document(); base(d, spacing=2.0); first = True; in_body = False
     TOP = ("Abstract", "Introduction", "Materials and methods", "Results", "Discussion", "Declaration of competing interests", "Funding", "Ethics statement", "Data availability", "CRediT authorship contribution statement", "Declaration of generative AI and AI-assisted technologies in the manuscript preparation process")
     for kind, x in blocks(main.split("\n")):
@@ -141,6 +135,13 @@ def manuscript():
     page_break(d); heading(d, "References", 1)
     for r in [x for x in refs.strip().split("\n") if x.strip()]:
         p = d.add_paragraph(); p.paragraph_format.left_indent = Cm(0.75); p.paragraph_format.first_line_indent = Cm(-0.75); runs(p, r)
+    # Clinical Radiology: tables on separate pages at the end, then figure captions with figures (also supplied as separate files)
+    for t in sorted(tab, key=int):
+        page_break(d); cap, (rows, notes) = tab[t]; para(d, cap, keep=True); table(d, rows, notes)
+    for k in sorted(fig, key=int):
+        page_break(d); f = f"{H}/{FIGS[k]}"
+        d.add_picture(f, width=Cm(16)); d.paragraphs[-1].paragraph_format.keep_with_next = True; d.paragraphs[-1].paragraph_format.line_spacing = 1.0
+        para(d, fig[k])
     if os.path.exists(f"{H}/biographies_src.md"):
         page_break(d)
         for kind, x in blocks(open(f"{H}/biographies_src.md").read().split("\n")):
