@@ -1,0 +1,189 @@
+{
+ "C0": 0.0003,
+ "luna25_cv_auc": 0.8463890066957114,
+ "dlcs_auc_source_head": 0.7863200589970503,
+ "learning_curves_a05": {
+  "50": {
+   "R5a_pool1": {
+    "miss_mean": 0.0,
+    "frac_ok": 1.0,
+    "ruleout_mean": 0.0,
+    "miss_p975": 0.0
+   },
+   "R5a_pool5": {
+    "miss_mean": 0.0,
+    "frac_ok": 1.0,
+    "ruleout_mean": 0.0,
+    "miss_p975": 0.0
+   },
+   "R5a_warm": {
+    "miss_mean": 0.0,
+    "frac_ok": 1.0,
+    "ruleout_mean": 0.0,
+    "miss_p975": 0.0
+   },
+   "R4_half_source": {
+    "miss_mean": 0.0,
+    "frac_ok": 1.0,
+    "ruleout_mean": 0.0,
+    "miss_p975": 0.0
+   }
+  },
+  "100": {
+   "R5a_pool1": {
+    "miss_mean": 0.0,
+    "frac_ok": 1.0,
+    "ruleout_mean": 0.0,
+    "miss_p975": 0.0
+   },
+   "R5a_pool5": {
+    "miss_mean": 0.0,
+    "frac_ok": 1.0,
+    "ruleout_mean": 0.0,
+    "miss_p975": 0.0
+   },
+   "R5a_warm": {
+    "miss_mean": 0.0,
+    "frac_ok": 1.0,
+    "ruleout_mean": 0.0,
+    "miss_p975": 0.0
+   },
+   "R4_half_source": {
+    "miss_mean": 0.0,
+    "frac_ok": 1.0,
+    "ruleout_mean": 0.0,
+    "miss_p975": 0.0
+   }
+  },
+  "200": {
+   "R5a_pool1": {
+    "miss_mean": 0.0,
+    "frac_ok": 1.0,
+    "ruleout_mean": 0.0,
+    "miss_p975": 0.0
+   },
+   "R5a_pool5": {
+    "miss_mean": 0.0,
+    "frac_ok": 1.0,
+    "ruleout_mean": 0.0,
+    "miss_p975": 0.0
+   },
+   "R5a_warm": {
+    "miss_mean": 0.0,
+    "frac_ok": 1.0,
+    "ruleout_mean": 0.0,
+    "miss_p975": 0.0
+   },
+   "R4_half_source": {
+    "miss_mean": 0.0,
+    "frac_ok": 1.0,
+    "ruleout_mean": 0.0,
+    "miss_p975": 0.0
+   }
+  },
+  "300": {
+   "R5a_pool1": {
+    "miss_mean": 0.003460602812466769,
+    "frac_ok": 0.984,
+    "ruleout_mean": 0.013681936751061836,
+    "miss_p975": 0.045055282555282544
+   },
+   "R5a_pool5": {
+    "miss_mean": 0.003552863947305554,
+    "frac_ok": 0.986,
+    "ruleout_mean": 0.01249929334986422,
+    "miss_p975": 0.05405405405405406
+   },
+   "R5a_warm": {
+    "miss_mean": 0.003368258725028059,
+    "frac_ok": 0.982,
+    "ruleout_mean": 0.01336286794991865,
+    "miss_p975": 0.04592669371912486
+   },
+   "R4_half_source": {
+    "miss_mean": 0.003415473362155455,
+    "frac_ok": 0.984,
+    "ruleout_mean": 0.013833911367937518,
+    "miss_p975": 0.0454649708090075
+   }
+  },
+  "400": {
+   "R5a_pool1": {
+    "miss_mean": 0.020910377131489362,
+    "frac_ok": 0.905,
+    "ruleout_mean": 0.08324344311060894,
+    "miss_p975": 0.1415431266846361
+   },
+   "R5a_pool5": {
+    "miss_mean": 0.02104518419855791,
+    "frac_ok": 0.904,
+    "ruleout_mean": 0.07550800296125601,
+    "miss_p975": 0.14953271028037382
+   },
+   "R5a_warm": {
+    "miss_mean": 0.020938223968819343,
+    "frac_ok": 0.899,
+    "ruleout_mean": 0.08186271388296658,
+    "miss_p975": 0.1443580131208997
+   },
+   "R4_half_source": {
+    "miss_mean": 0.020708731489164196,
+    "frac_ok": 0.908,
+    "ruleout_mean": 0.08416266741458614,
+    "miss_p975": 0.14414630977130977
+   }
+  },
+  "600": {
+   "R5a_pool1": {
+    "miss_mean": 0.035338987574322175,
+    "frac_ok": 0.856,
+    "ruleout_mean": 0.1511404713930288,
+    "miss_p975": 0.1379402054292003
+   },
+   "R5a_pool5": {
+    "miss_mean": 0.036154664852441766,
+    "frac_ok": 0.851,
+    "ruleout_mean": 0.13451449067173651,
+    "miss_p975": 0.14457831325301204
+   },
+   "R5a_warm": {
+    "miss_mean": 0.03571261981263904,
+    "frac_ok": 0.861,
+    "ruleout_mean": 0.15274928825981335,
+    "miss_p975": 0.14138285024154582
+   },
+   "R4_half_source": {
+    "miss_mean": 0.035754247519457154,
+    "frac_ok": 0.853,
+    "ruleout_mean": 0.15864902513652265,
+    "miss_p975": 0.13417809959349591
+   }
+  },
+  "800": {
+   "R5a_pool1": {
+    "miss_mean": 0.036085214656445416,
+    "frac_ok": 0.86,
+    "ruleout_mean": 0.15056373639431722,
+    "miss_p975": 0.1388888888888889
+   },
+   "R5a_pool5": {
+    "miss_mean": 0.035054361203309965,
+    "frac_ok": 0.867,
+    "ruleout_mean": 0.12691567387958066,
+    "miss_p975": 0.13335365853658535
+   },
+   "R5a_warm": {
+    "miss_mean": 0.034277965794145285,
+    "frac_ok": 0.864,
+    "ruleout_mean": 0.14890847630927184,
+    "miss_p975": 0.12860389610389605
+   },
+   "R4_half_source": {
+    "miss_mean": 0.03499147468893062,
+    "frac_ok": 0.868,
+    "ruleout_mean": 0.1563035752153984,
+    "miss_p975": 0.1358164983164983
+   }
+  }
+ }
+}
