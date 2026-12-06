@@ -1,0 +1,15 @@
+# Clinical Radiology (Elsevier/RCR, ISSN 0009-9260) – Guide for Authors (PDF from user 6/12/2026)
+- Fees: subscription route FREE; optional gold OA USD 3,530 (not chosen). IF ~1.9-2.0 (ScienceDirect).
+- Original Paper: <= 3,500 words, <= 10 illustrations (single-column width). Text double-spaced, continuous line numbers.
+- Single anonymized review (author names on title page OK).
+- Editable .docx; single column. Title page: title (no abbreviations), full names, affiliations with full postal address + country (lowercase superscript letters), corresponding author + e-mail.
+- Abstract <= 250 words, unstructured but must state purpose, procedures, main findings with statistics, conclusions; no references; define abbreviations.
+- Keywords 1-7, single words preferred (no "and"/"of").
+- Highlights REQUIRED: separate file named "highlights", 3-5 bullets, <= 85 characters each incl. spaces.
+- Sections: Introduction, Methods, Results, Discussion, Conclusion (may be a Discussion subsection); Acknowledgements before references.
+- Tables editable, captions, notes below, no vertical rules/shading, numbered in order.
+- Figures: separate files Figure_1..., captions in manuscript; no AI-generated/manipulated images.
+- References: numbered [n] in order of appearance; Vancouver style "Author AA, ... (first 6 then et al.). Title. J Abbrev Year;Vol:pages. https://doi.org/..."; journal abbreviations per LTWA; short last page (51-9).
+- Declarations: competing interests via Elsevier declaration tool (Word file); Funding sentence "This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors."; CRediT author contributions; generative-AI declaration in new section before references (Elsevier wording); ethics statement (retrospective public de-identified data: explain exemption); data availability; SAGER (sex/gender reporting).
+- Reporting guideline: TRIPOD+AI / CLAIM per our protocol (Protocol_v1 §10 named CLAIM 2024).
+- Own rule: >= 5 verified Clinical Radiology references, all DOIs Crossref-checked.
