@@ -112,6 +112,13 @@ for mo, k in (("cnn", "c"), ("fmcib", "f")):
 
 WJ = json.load(open(f"{R}/w15_jitter.json")); js = [v["misses"] for k, v in WJ.items() if k != "(0, 0, 0)"]; V["jit"] = f"{min(js)}–{max(js)}"
 WS = json.load(open(f"{R}/w14_sizescore.json")); V["ss_box"] = WS["box"]["misses"]; V["ss_auto"] = WS["auto"]["misses"]; V["ss_t"] = f"{WS['box']['t_mm']:.1f}"
+
+W17 = json.load(open(f"{R}/w17_r5.json"))
+for mo, k in (("cnn", "c"), ("fmcib", "f")):
+    x = W17[f"largest_{mo}"]; V[f"{k}big"] = f"{x['misses']} ({pc(x['misses']/144)})"
+x = W17["thick2mm_cnn"]; V["thick"] = f"{x['misses']} ({pc(x['misses']/144)})"; V["thickauc"] = f"{x['auc']:.2f}"
+for mo, k in (("cnn", "c"), ("fmcib", "f")):
+    for v_, d in W8[mo]["R0_a0.05_subgroups"]["lungrads_version"].items(): V[f"{k}lrv{v_.replace('.', '')}"] = f"{d['misses']}/{d['n_cancer']} ({pc(d['miss_rate'])})"
 def fill(t):
     def sub(mt):
         k = mt.group(1)

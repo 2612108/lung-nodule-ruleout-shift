@@ -14,6 +14,8 @@ Transfer of artificial intelligence rule-out thresholds for lung nodules between
 | GE scanner | {{csg_manufacturer_GE}} | {{fsg_manufacturer_GE}} |
 | Siemens scanner | {{csg_manufacturer_Sieme}} | {{fsg_manufacturer_Sieme}} |
 | Scanner not recorded | 0/1 | 0/1 |
+| Lung-RADS version 1.0 | {{clrv10}} | {{flrv10}} |
+| Lung-RADS version 1.1 | {{clrv11}} | {{flrv11}} |
 | One annotated nodule | {{csg_n_nodules_1}} | {{fsg_n_nodules_1}} |
 | Two or more annotated nodules | {{csg_n_nodules_>=2}} | {{fsg_n_nodules_>=2}} |
 
@@ -85,6 +87,7 @@ Misses are number (percentage of 144 cancer patients); rule-out is among 722 ben
 | R5a probe retraining (pooled weight 1 and 5, penalized) | Amendment before analysis |
 | Ensemble-matched re-scoring (fold-specific and single-checkpoint) | Prespecified as decision D4; single-checkpoint analysis post hoc |
 | Automatic size on DLCS and size × timing table | Post hoc (internal review) |
+| Patch-centering jitter, 2-mm slab simulation, largest-nodule aggregation, size-only score, beta-binomial test, bootstrap re-selection | Post hoc (internal review) |
 | Combined Lung-RADS and model rule; Lung-RADS ≥3 subgroup | Post hoc (internal review) |
 | 7.5% tolerance for local draws; AUC confidence intervals | Post hoc |
 
