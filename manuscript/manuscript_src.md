@@ -44,24 +44,42 @@ Both models were developed on LUNA25 only and were not trained on DLCS data. The
 
 ### Rule-out procedures
 
-The nominal miss rate α was 5% (primary), with 2% and 10% as secondary levels. A patient was ruled out when the patient score was below the threshold.
+The nominal miss rate α was 5% (primary), with 2% and 10% as secondary levels. A patient was ruled out when the patient score was below the threshold. For the conformal procedures, let *s*~(1)~ ≤ … ≤ *s*~(n₁)~ be the sorted scores of the *n*₁ LUNA25 patients with cancer. The threshold and its guarantee were
 
-- R0 (primary, no DLCS data): class-conditional split conformal threshold. The threshold was the k-th smallest LUNA25 cancer score, with k = ⌊α(n₁ + 1)⌋ and n₁ = {{cL}} [@angelopoulos]. R0-PAC (probably approximately correct) used a Learn-then-Test bound [@ltt], which holds with probability 0.90.
+@EQ
+
+where *s* is the score of a new patient with cancer and Pr~cancer~ is the probability among patients with cancer. The guarantee holds when the new patients are exchangeable with the calibration patients [@angelopoulos].
+
+- R0 (primary, no DLCS data): class-conditional split conformal threshold, Eq. (1), with n₁ = {{cL}}. R0-PAC (probably approximately correct) used a Learn-then-Test bound [@ltt], which holds with probability 0.90.
 - R1 (probability threshold): the probability cut-off that missed α of LUNA25 cancers, applied to DLCS (a) unchanged, (b) after logit correction with the known DLCS prevalence, or (c) after correction with prevalence estimated by expectation–maximization [@saerens]. Variants (d–f) used intercept, intercept-and-slope, or Platt recalibration on m local patients [@janssen; @vancalster].
 - R2 (no DLCS labels): separate conformal thresholds for four bands of largest nodule size (<6, 6 to <8, 8 to <15, and ≥15 mm).
 - R3 (no DLCS labels, exploratory): covariate-weighted conformal threshold [@barber]. Weights came from a logistic domain classifier on age, sex, and log nodule size.
 - R4 (m local labeled patients): conformal threshold from the m DLCS patients only, or from pooled LUNA25 and DLCS patients.
 - R5a (m local labeled patients, FMCIB only): the probe was refitted on LUNA25 plus the m DLCS patients, or on the m patients with a penalty towards the LUNA25 weights. Half of the m patients fitted the probe and half set the threshold. R4 with the same split was the paired control.
 
+For R1b and R1c, the LUNA25 probability *p* of a DLCS patient was corrected for the change in prevalence [@saerens]:
+
+@EQ
+
+where π~L~ is the LUNA25 prevalence and π~D~ the DLCS prevalence, known in R1b and estimated by expectation–maximization in R1c. The R1 cut-off was then applied to *p̃*.
+
 For R1d–f, R4, and R5a, m was 50, 100, 200, 300, 400, 600, or 800. Patients were drawn at random without stratification, as a site collecting consecutive cases would do. Each m was drawn 1000 times, and each threshold was tested on the remaining DLCS patients. An oracle threshold set directly on DLCS cancers gave the best achievable benign yield at the nominal miss rate.
 
 ### Comparators and endpoints
 
-The comparators were Lung-RADS category 2 or lower [@lungrads] and a largest nodule smaller than 6 mm. The Brock model could not be applied because DLCS does not release nodule type or spiculation. The primary endpoint was the miss rate of R0 for the CNN at α = 5% on DLCS. The secondary endpoint was the benign rule-out fraction among the {{bD}} benign patients with at least 1 year of follow-up. Prespecified sensitivity analyses used cancers diagnosed within 1 year (later and undated cancers excluded) and cancers with a recorded date. The benign denominator was always the patients with at least 1 year of follow-up, including in the local-data simulations; all 1,469 benign patients were a sensitivity analysis. A prespecified ensemble-matching analysis re-scored DLCS with the three seeds of each fold separately, applying either the pooled threshold or a threshold from that fold's LUNA25 cancers only.
+The comparators were Lung-RADS category 2 or lower [@lungrads] and a largest nodule smaller than 6 mm. The Brock model could not be applied because DLCS does not release nodule type or spiculation. The primary endpoint was the miss rate of R0 for the CNN at α = 5% on DLCS. The secondary endpoint was the benign rule-out fraction among the {{bD}} benign patients with at least 1 year of follow-up. For a threshold *t*, with the set *P* of *n*~P~ DLCS patients with cancer and the set *B* of *n*~B~ benign patients, the two endpoints were
+
+@EQ
+
+where 𝟙(·) is 1 when its argument is true and 0 otherwise. Prespecified sensitivity analyses used cancers diagnosed within 1 year (later and undated cancers excluded) and cancers with a recorded date. The benign denominator was always the patients with at least 1 year of follow-up, including in the local-data simulations; all 1,469 benign patients were a sensitivity analysis. A prespecified ensemble-matching analysis re-scored DLCS with the three seeds of each fold separately, applying either the pooled threshold or a threshold from that fold's LUNA25 cancers only.
 
 ### Statistical analysis
 
-Miss rates are given with exact Clopper–Pearson 95% confidence intervals (CIs) [@clopper]. The guarantee was judged violated if a one-sided exact binomial test against the nominal level gave P < .05. This prespecified test treats the threshold as fixed. Post hoc, we added a test that allows for calibration uncertainty: under exchangeability, the number of misses follows a beta-binomial distribution. Only the primary endpoint was tested formally; other P values are descriptive and not corrected for multiplicity. For the comparison with Lung-RADS and size, the model threshold was set at the comparator's number of misses on DLCS, and the difference in benign rule-out was estimated with 2000 paired patient-level bootstrap samples [@efron]. Post hoc, the model threshold was also re-selected within each bootstrap sample. For the local-data analyses, we report the mean and the 2.5th and 97.5th percentiles across draws. Analyses used Python 3.12.3 with NumPy 1.26.4, SciPy 1.17.1, scikit-learn 1.9.0, pandas 2.2.2, and PyTorch 2.11.0.
+Miss rates are given with exact Clopper–Pearson 95% confidence intervals (CIs) [@clopper]. The guarantee was judged violated if a one-sided exact binomial test against the nominal level gave P < .05. This prespecified test treats the threshold as fixed. Post hoc, we added a test that allows for calibration uncertainty. Under exchangeability, the miss probability of the threshold in Eq. (1) follows a beta distribution, so the number of misses *K* among the *n*~P~ DLCS cancers follows a beta-binomial distribution:
+
+@EQ
+
+Only the primary endpoint was tested formally; other P values are descriptive and not corrected for multiplicity. For the comparison with Lung-RADS and size, the model threshold was set at the comparator's number of misses on DLCS, and the difference in benign rule-out was estimated with 2000 paired patient-level bootstrap samples [@efron]. Post hoc, the model threshold was also re-selected within each bootstrap sample. For the local-data analyses, we report the mean and the 2.5th and 97.5th percentiles across draws. Analyses used Python 3.12.3 with NumPy 1.26.4, SciPy 1.17.1, scikit-learn 1.9.0, pandas 2.2.2, and PyTorch 2.11.0.
 
 ## Results
 
