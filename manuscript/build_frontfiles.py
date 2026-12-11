@@ -26,18 +26,26 @@ def para(d, text, bold=False, size=None):
         if size: r.font.size = Pt(size)
     return p
 
-# Title page
+# Title page (Clinical Radiology technical check 11/12/2026: all declarations on the title page; manuscript stays blinded)
+def sec(name):
+    return md.split(f"## {name}", 1)[1].split("\n## ", 1)[0].split("<!--TABLES-->", 1)[0].strip()
+AFF = ("Faculty of Electrical and Electronics Engineering, Ho Chi Minh City University of Technology and Engineering (HCM-UTE), "
+       "1 Vo Van Ngan Street, Thu Duc, Ho Chi Minh City 700000, Vietnam")
 d = new(); para(d, "Title page", bold=True); para(d, title, bold=True, size=14); para(d, "")
 para(d, "Quang-Tuyen Lai^a^ (ORCID 0009-0003-9898-9696), Thanh-Nghia Nguyen^a,*^ (ORCID 0000-0001-7366-2257)")
-para(d, "^a^ Faculty of Electrical and Electronics Engineering, Ho Chi Minh City University of Technology and Engineering, "
-        "1 Vo Van Ngan Street, Thu Duc, Ho Chi Minh City 700000, Vietnam")
+para(d, "^a^ " + AFF)
 para(d, ""); para(d, "*Corresponding author", bold=True)
-para(d, "Thanh-Nghia Nguyen, Faculty of Electrical and Electronics Engineering, Ho Chi Minh City University of Technology and Engineering, "
-        "1 Vo Van Ngan Street, Thu Duc, Ho Chi Minh City 700000, Vietnam. E-mail: nghiant@hcmute.edu.vn")
+para(d, "Thanh-Nghia Nguyen, " + AFF + ". E-mail: nghiant@hcmute.edu.vn")
 para(d, "E-mail of first author: 2612108@student.hcmute.edu.vn")
-para(d, ""); para(d, "Funding", bold=True)
-para(d, "This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.")
-para(d, "Declaration of competing interests", bold=True); para(d, coi)
+para(d, ""); para(d, "Declarations", bold=True, size=13)
+for head, name in [("Declaration of competing interests", "Declaration of competing interests"), ("Funding", "Funding"),
+                   ("Ethics approval statement", "Ethics statement"), ("Data availability statement", "Data availability"),
+                   ("CRediT authorship contribution statement", "CRediT authorship contribution statement"),
+                   ("Declaration of generative AI and AI-assisted technologies in the manuscript preparation process",
+                    "Declaration of generative AI and AI-assisted technologies in the manuscript preparation process")]:
+    para(d, head, bold=True); para(d, sec(name))
+para(d, "Acknowledgements", bold=True)
+para(d, "We would like to thank the Ho Chi Minh City University of Technology and Engineering (HCM-UTE), Vietnam.")
 d.save(f"{OUT}/Title_page.docx")
 
 # Abstract

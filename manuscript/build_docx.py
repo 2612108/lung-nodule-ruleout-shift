@@ -27,7 +27,7 @@ def base(doc, spacing=2.0, line_numbers=True):
         fp = s.footer.paragraphs[0]; fp.alignment = WD_ALIGN_PARAGRAPH.CENTER; r = fp.add_run()
         f1 = OxmlElement("w:fldChar"); f1.set(qn("w:fldCharType"), "begin"); it = OxmlElement("w:instrText"); it.text = "PAGE"
         f2 = OxmlElement("w:fldChar"); f2.set(qn("w:fldCharType"), "end"); r._r.extend([f1, it, f2])
-    cp = doc.core_properties; cp.author = "Quang-Tuyen Lai"; cp.last_modified_by = ""; cp.comments = ""
+    cp = doc.core_properties; cp.author = ""; cp.last_modified_by = ""; cp.comments = ""
 
 
 TOK = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*|\^[^^\s]+\^|~[^~\s]+~)")
@@ -118,9 +118,13 @@ def manuscript():
     d = Document(); base(d, spacing=2.0); first = True; in_body = False
     TOP = ("Abstract", "Introduction", "Materials and methods", "Results", "Discussion", "Declaration of competing interests", "Funding", "Ethics statement", "Data availability", "CRediT authorship contribution statement", "Declaration of generative AI and AI-assisted technologies in the manuscript preparation process")
     eq_i = 0
+    pre_abs = True; skip_decl = False  # Clinical Radiology: blinded manuscript (author block + declarations go to the title page)
     for kind, x in blocks(main.split("\n")):
         if kind == "table": table(d, *x); continue
         l = x
+        if l.startswith("## Abstract"): pre_abs = False
+        if l.startswith("## Declaration of competing"): skip_decl = True
+        if skip_decl or (pre_abs and not l.startswith("# ")): continue
         if l.startswith("# "):
             if first: para(d, l[2:], bold=True, size=14); first = False
             else: heading(d, l[2:], 1)

@@ -13,5 +13,5 @@ The work is original, has not been published, and is not under consideration els
 Yours sincerely,
 
 Thanh-Nghia Nguyen (corresponding author), on behalf of both authors
-Faculty of Electrical and Electronics Engineering, Ho Chi Minh City University of Technology and Engineering, Vietnam
+Faculty of Electrical and Electronics Engineering, Ho Chi Minh City University of Technology and Engineering (HCM-UTE), Vietnam
 nghiant@hcmute.edu.vn

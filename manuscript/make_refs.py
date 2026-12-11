@@ -27,7 +27,7 @@ def fmt(m, d):
     def nm(a):
         if 'family' not in a: return a.get('name', '')
         g = ''.join(x[0] for x in re.split(r'[\s\-.]+', a.get('given', '')) if x); return f"{a['family']} {g}".strip()
-    A = (', '.join(nm(a) for a in au[:3]) + ', et al' if len(au) >= 7 else ', '.join(nm(a) for a in au)) if au else (m.get('publisher', '') or '')
+    A = (', '.join(nm(a) for a in au[:6]) + ', et al' if len(au) > 6 else ', '.join(nm(a) for a in au)) if au else (m.get('publisher', '') or '')  # Clinical Radiology: <=6 all, >6 first six + et al
     t = (m.get('title') or [''])[0] if isinstance(m.get('title'), list) else m.get('title', ''); t = re.sub(r'<[^>]+>', '', t).rstrip('.')
     j = (m.get('short-container-title') or m.get('container-title') or [''])
     j = j[0] if isinstance(j, list) and j else (j if isinstance(j, str) else '')
@@ -42,5 +42,6 @@ def fmt(m, d):
     if typ in ('book', 'monograph'): return f"{A}. {t}. {m.get('publisher', '')}; {y}. https://doi.org/{d}"
     return f"{A}. {t}. {j} {y};{v}{(':' + p) if p else ''}. https://doi.org/{d}"
 R = {k: fmt(C[d], d) for k, d in DOIS.items()}
+R = {k: v.replace('W. Wille MM', 'Wille MMW') for k, v in R.items()}  # Crossref puts a given-name initial in the family field
 json.dump(R, open('refs.json', 'w'), indent=1)
 for k, v in R.items(): print(k, '|', v[:150])
