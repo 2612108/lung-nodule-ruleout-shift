@@ -10,7 +10,7 @@ These findings matter for radiologists and screening services that plan to use A
 
 Related work: two other manuscripts by the same authors, under review elsewhere, use the same public datasets (LUNA25 and DLCS). One studies the added value of AI scores within Lung-RADS categories, using the same two models; the other studies nodule features that are independent of size. Neither tests a rule-out threshold or its transfer between cohorts, and no results overlap with the present manuscript. There is no preprint or dissertation of this work.
 
-Use of AI tools: Claude (Anthropic) assisted with analysis code, drafting, and language editing. The authors checked all output and take full responsibility for the content. This is also stated in the Methods.
+Use of AI tools: Claude Opus 5.5 (Anthropic) assisted with analysis code, drafting, and language editing. The authors checked all output and take full responsibility for the content. This is also stated in the Methods.
 
 The work is original, has not been published, and is not under consideration elsewhere. Both authors approved the submission. The study used only public de-identified data. There are no competing interests and no funding. A completed STARD 2015 checklist is provided.
 

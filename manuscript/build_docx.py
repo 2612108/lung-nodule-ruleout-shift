@@ -118,7 +118,7 @@ def manuscript():
             if key in done: continue
             done.add(key)
     d = Document(); base(d, spacing=2.0); first = True; in_body = False
-    TOP = ("Abstract", "Introduction", "Methods", "Data availability", "Materials and methods", "Results", "Discussion", "Declaration of competing interests", "Funding", "Ethics statement", "Data availability", "CRediT authorship contribution statement", "Declaration of generative AI and AI-assisted technologies in the manuscript preparation process")
+    TOP = ("Abstract", "Introduction", "Methods", "Data availability", "Materials and methods", "Results", "Discussion", "Conclusion", "Declaration of AI use", "Declaration of competing interests", "Funding", "Ethics statement", "Data availability", "CRediT authorship contribution statement", "Declaration of generative AI and AI-assisted technologies in the manuscript preparation process")
     eq_i = 0
     pre_abs = True; skip_decl = False  # Clinical Radiology: blinded manuscript (author block + declarations go to the title page)
     for kind, x in blocks(main.split("\n")):

@@ -28,4 +28,4 @@ Quang-Tuyen Lai: Conceptualisation, Methodology, Software, Formal analysis, Writ
 
 ## Use of AI tools
 
-Claude (Anthropic) assisted with analysis code, drafting, and language editing. The authors reviewed and edited all output, checked all reported numbers against the analysis outputs, and take full responsibility for the content.
+Claude Opus 5.5 (Anthropic) assisted with analysis code, drafting, and language editing. The authors reviewed and edited all output, checked all reported numbers against the analysis outputs, and take full responsibility for the content.

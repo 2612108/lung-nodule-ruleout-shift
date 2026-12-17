@@ -131,11 +131,17 @@ Neither model beat Lung-RADS 2 or lower at the same number of misses. Most CNN m
 
 This study had limitations. First, DLCS labels are per patient, so the culprit nodule is unknown, and the maximum over nodules favoured patients with several nodules. Second, DLCS has 144 cancer patients, which limits subgroup analyses and local-data estimates. Third, both cohorts come from the USA, and only two models developed by us were tested, because no public pretrained model with out-of-fold development scores was available; LUNA25 slices (median 2.0 mm) were thicker than DLCS slices (0.625 mm). Fourth, the local-data analyses were simulations within one dataset. Fifth, nodule size was measured differently in the two cohorts, so size-based results are uncertain. Sixth, nodule type was not available (so the Brock model could not be applied), and the cohort included only patients with annotated nodules.
 
-In conclusion, a rule-out threshold for lung nodule malignancy did not transfer between two screening cohorts for one of two models. The failure was concentrated in small nodules and in late or undated cancers. Sites should define the outcome and check the miss rate on local data before using such a threshold.
+## Conclusion
+
+A rule-out threshold for lung nodule malignancy did not transfer between two screening cohorts for one of two models. The failure was concentrated in small nodules and in late or undated cancers. Sites should define the outcome and check the miss rate on local data before using such a threshold.
 
 ## Data availability
 
 LUNA25 and DLCS are publicly available from the cited repositories. The protocol, analysis code, and lists of the included patient identifiers are publicly available in a code repository (link given on the title page to keep review anonymised). Per-patient LUNA25 scores are included; DLCS per-patient data are not redistributed under the dataset licence.
+
+## Declaration of AI use
+
+During the preparation of this work, the authors used Claude Opus 5.5 (Anthropic, generative AI assistant) to assist with analysis code, drafting, and language editing. After using this tool, the authors reviewed and edited all output, checked all reported numbers against the analysis outputs, and take full responsibility for the content of the article.
 
 <!--TABLES-->
 
