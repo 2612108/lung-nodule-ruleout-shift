@@ -11,7 +11,7 @@
 | Manuscript (đã ẩn danh) | Manuscript.docx |
 | Title page | Title_page.docx |
 | Cover letter | Cover_letter.docx |
-| Figure 1, 2, 3 | fig1.tiff, fig2.tiff, fig3.tiff |
+| Figure 1, 2, 3, 4 | fig1.tiff, fig2.tiff, fig3.tiff, fig4.tiff |
 | Supplementary material | Supplementary_material.pdf |
 | Reporting checklist (STARD) | STARD_checklist.docx |
 
@@ -24,8 +24,8 @@ Manuscript.pdf và Supplementary_material.docx chỉ dùng để xem, không c�
 - **CRediT:** Lai: Conceptualisation, Methodology, Software, Formal analysis, Writing – original draft. Nguyen: Supervision, Methodology, Writing – review and editing (giống Title page).
 - **Funding:** none. **Conflicts of interest:** none.
 - **Ethics:** public de-identified datasets; no further approval required.
-- **AI use:** declared in Methods and in the cover letter (Claude (Anthropic) hỗ trợ mã phân tích, soạn và sửa văn bản; tác giả kiểm tra toàn bộ).
-- **Related manuscripts:** two related manuscripts under review elsewhere use the same public datasets; they are disclosed in the cover letter with no overlap.
+- **AI use:** đã khai trong bài (Methods và mục Declaration of AI use), trong Title page và trong cover letter: Claude Opus 5.5 (Anthropic) hỗ trợ mã phân tích, soạn và sửa văn bản; tác giả kiểm tra toàn bộ.
+- **Related manuscripts:** các bài khác của nhóm đang phản biện ở tạp chí khác có dùng chung dữ liệu công khai (LUNA25, DLCS); đã khai trong cover letter, không trùng kết quả.
 - **Suggested reviewers:** optional.
 - **Keywords:** copy from the Title page.
 

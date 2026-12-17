@@ -96,7 +96,7 @@ def blocks(lines):
         yield "line", l; i += 1
 
 
-FIGS = {"1": "figures/Figure_1.png", "2": "figures/Figure_2.png", "3": "figures/Figure_3.png"}
+FIGS = {"1": "figures/Figure_1.png", "2": "figures/Figure_2.png", "3": "figures/Figure_3.png", "4": "figures/Figure_4.png"}
 
 
 def manuscript():

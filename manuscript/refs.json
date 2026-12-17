@@ -32,6 +32,7 @@
  "ltt": "Angelopoulos AN, Bates S, Cand\u00e8s EJ, Jordan MI, Lei L. Learn then test: Calibrating predictive algorithms to achieve risk control. Ann. Appl. Stat. 2025;19:1641-62. https://doi.org/10.1214/24-aoas1998",
  "barber": "Barber RF, Cand\u00e8s EJ, Ramdas A, Tibshirani RJ. Conformal prediction beyond exchangeability. Ann. Statist. 2023;51:816-45. https://doi.org/10.1214/23-aos2276",
  "lrv11": "Kastner J, Hossain R, Jeudy J, Dako F, Mehta V, Dalal S, et al. Lung-RADS Version 1.0 versus Lung-RADS Version 1.1: Comparison of Categories Using Nodules from the National Lung Screening Trial. Radiology 2021;300:199-206. https://doi.org/10.1148/radiol.2021203704",
+ "lrv2026": "Petranovi\u0107 M, Prosper AE, Hunsaker AR, Lam S, Christensen JD. ACR Lung-RADS: updates and future directions. Cancer Imaging 2026;26:147. https://doi.org/10.1186/s40644-026-01140-7",
  "perikan": "Guerrero-Osorio L, Forero MG. PeriKAN-Fusion: An Interpretable Kolmogorov\u2013Arnold Fusion with Size-Conditional Conformal Prediction for Pulmonary Nodule Malignancy. Mathematics 2026;14:4407. https://doi.org/10.3390/math14234407",
  "bjr_silva": "Silva M, Milanese G, Ledda RE, Nayak SM, Pastorino U, Sverzellati N. European lung cancer screening: valuable trial evidence for optimal practice implementation. BJR 2022;95:20200260. https://doi.org/10.1259/bjr.20200260",
  "bjr_morgan": "Morgan H, Baldwin DR. Important parameters for cost-effective implementation of lung cancer screening. The British Journal of Radiology 2023;96:20220489. https://doi.org/10.1259/bjr.20220489",
