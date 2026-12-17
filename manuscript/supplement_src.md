@@ -4,7 +4,7 @@ Transfer of artificial intelligence rule-out thresholds for lung nodules between
 
 ## CNN training details
 
-The CNN was trained with class-weighted cross-entropy, batch size 32, AdamW (learning rate 0.001), and 60 epochs with a cosine schedule. Augmentation used random flips and 90° rotations. Patches were centred on the LUNA25 nodule coordinates and on the centre of the DLCS annotation box.
+The CNN was trained with class-weighted cross-entropy, batch size 32, AdamW (learning rate 0.001), and 60 epochs with a cosine schedule. Augmentation used random flips and 90° rotations. Patches were centred on the LUNA25 nodule coordinates and on the centre of the DLCS annotation box. Averaging DLCS patches over 2-mm slabs to mimic thicker LUNA25 slices gave {{thick}} CNN misses (AUC {{thickauc}}). Trained weights are available from the corresponding author on reasonable request.
 
 **Table S1** Missed cancer patients by subgroup for the primary threshold (R0, α = 5%) on DLCS.
 

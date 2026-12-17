@@ -4,7 +4,7 @@ from scipy.stats import binomtest
 H = os.path.dirname(os.path.abspath(__file__)); R = f"{H}/../results"
 W4 = json.load(open(f"{R}/w4_transfer.json")); W5 = json.load(open(f"{R}/w5_recal.json")); W8 = json.load(open(f"{R}/w678.json"))
 WB = json.load(open(f"{R}/w5b_r5a.json")); AS = json.load(open(f"{R}/assemble.json")); REFS = json.load(open(f"{H}/refs.json"))
-FIX = {"BJR 2022": "Br J Radiol 2022", "BMJ 2015. https://doi.org/10.1136/bmj.h5527": "BMJ 2015;351:h5527. https://doi.org/10.1136/bmj.h5527", "Ann. Statist.": "Ann Stat", "Ann. Appl. Stat.": "Ann Appl Stat", "The British Journal of Radiology": "Br J Radiol", "British Journal of Radiology": "Br J Radiol", "Clinical Radiology": "Clin Radiol", "Foundations and Trends® in Machine Learning": "Found Trends Mach Learn", "CLOPPER CJ, PEARSON ES. THE USE OF CONFIDENCE OR FIDUCIAL LIMITS ILLUSTRATED IN THE CASE OF THE BINOMIAL": "Clopper CJ, Pearson ES. The use of confidence or fiducial limits illustrated in the case of the binomial", "TUSHAR FI": "Tushar FI", "W. Wille MM": "Wille MMW", "CHEST 2": "Chest 2", "Clin Radiol 2022;77:e2": "Clin Radiol 2022;77:e2 [abstract]", "Radiology: Artificial Intelligence": "Radiol Artif Intell", "Journal of Clinical Epidemiology": "J Clin Epidemiol", "Neural Computation": "Neural Comput", "The Clinician and Dataset Shift in Artificial Intelligence. N Engl J Med": "The clinician and dataset shift in artificial intelligence [letter]. N Engl J Med"}
+FIX = {"BJR 2022": "Br J Radiol 2022", "British Journal of Radiology 2024;98:173-9": "Br J Radiol 2025;98:173-9", "BMJ 2015. https://doi.org/10.1136/bmj.h5527": "BMJ 2015;351:h5527. https://doi.org/10.1136/bmj.h5527", "Ann. Statist.": "Ann Stat", "Ann. Appl. Stat.": "Ann Appl Stat", "The British Journal of Radiology": "Br J Radiol", "British Journal of Radiology": "Br J Radiol", "Clinical Radiology": "Clin Radiol", "Foundations and Trends® in Machine Learning": "Found Trends Mach Learn", "CLOPPER CJ, PEARSON ES. THE USE OF CONFIDENCE OR FIDUCIAL LIMITS ILLUSTRATED IN THE CASE OF THE BINOMIAL": "Clopper CJ, Pearson ES. The use of confidence or fiducial limits illustrated in the case of the binomial", "TUSHAR FI": "Tushar FI", "W. Wille MM": "Wille MMW", "CHEST 2": "Chest 2", "Clin Radiol 2022;77:e2": "Clin Radiol 2022;77:e2 [abstract]", "Radiology: Artificial Intelligence": "Radiol Artif Intell", "Journal of Clinical Epidemiology": "J Clin Epidemiol", "Neural Computation": "Neural Comput", "The Clinician and Dataset Shift in Artificial Intelligence. N Engl J Med": "The clinician and dataset shift in artificial intelligence [letter]. N Engl J Med"}
 for _k in REFS:
     for _a, _b in FIX.items(): REFS[_k] = REFS[_k].replace(_a, _b)
 from decimal import Decimal, ROUND_HALF_UP
@@ -127,7 +127,7 @@ for r_ in W16:
     for o_ in ("all", "dated", "within_1y"):
         q_ = W16[r_][o_]; V[f"od_{r_}_{o_}"] = f"{q_['misses']}/{q_['n']} ({pc(q_['rate'])}; {ci(q_['ci'])})"
     b_ = W16[r_]["benign_ruleout"]; V[f"od_{r_}_ben"] = f"{b_['k']}/{b_['n']} ({pc(b_['rate'])}; {ci(b_['ci'])})"
-V["npv_cnn"] = pc(W4["cnn"]["R0_a0.05"]["npv"]); V["npv_fm"] = pc(W4["fmcib"]["R0_a0.05"]["npv"])
+V["npv_c722"] = f"{pc(W16['cnn']['npv']['rate'])} ({ci(W16['cnn']['npv']['ci'])})"; V["npv_f722"] = f"{pc(W16['fmcib']['npv']['rate'])} ({ci(W16['fmcib']['npv']['ci'])})"
 
 def fill(t):
     def sub(mt):
