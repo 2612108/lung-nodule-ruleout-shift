@@ -74,11 +74,9 @@ def table(doc, rows, notes, size=9):
     tb._tbl.tblPr.append(b)
     for c in tb.rows[0].cells:
         tcPr = c._tc.get_or_add_tcPr(); bb = OxmlElement("w:tcBorders"); e = OxmlElement("w:bottom"); e.set(qn("w:val"), "single"); e.set(qn("w:sz"), "6"); bb.append(e); tcPr.append(bb)
-    for ri, row in enumerate(tb.rows):  # keep each table on one page where it fits; repeat the header row
+    for ri, row in enumerate(tb.rows):  # rows never split; repeat the header row (no keep-with-next: tables start on a new page)
         trPr = row._tr.get_or_add_trPr(); cs = OxmlElement("w:cantSplit"); trPr.append(cs)
         if ri == 0: h = OxmlElement("w:tblHeader"); trPr.append(h)
-        for c in row.cells:
-            for q in c.paragraphs: q.paragraph_format.keep_with_next = ri < len(tb.rows) - 1 and len(tb.rows) <= 15
     for n in notes:
         p = doc.add_paragraph(); p.paragraph_format.line_spacing = 1.0; runs(p, n, 10)
 
@@ -149,7 +147,7 @@ def manuscript():
         p = d.add_paragraph(); p.paragraph_format.left_indent = Cm(0.75); p.paragraph_format.first_line_indent = Cm(-0.75); runs(p, r)
     # BJR: tables at the end of the main text, each on its own page, then figure captions with figures (also supplied as separate files)
     for t in sorted(tab, key=int):
-        page_break(d); cap, (rows, notes) = tab[t]; para(d, cap, keep=True); table(d, rows, notes)
+        page_break(d); cap, (rows, notes) = tab[t]; para(d, cap); table(d, rows, notes)
     page_break(d); heading(d, "Figure legends", 1)  # BJR: legends + alt text in the manuscript; image files uploaded separately (fig1.tiff ...)
     for k in sorted(fig, key=int):
         for x in fig[k]: para(d, x)
@@ -172,7 +170,7 @@ def simple(src, dst, spacing=1.5, size=None):
         if kind == "table": table(d, *x, size=size or 9); continue
         if x.startswith("# "): para(d, x[2:], bold=True, size=14); continue
         if x.startswith("## "): heading(d, x[3:], 2); continue
-        if x.startswith("**Table"): para(d, x, keep=True); continue
+        if x.startswith("**Table"): para(d, x); continue
         if x.startswith("![") and "](" in x:  # embedded figure (local file; dataset-derived images are never committed)
             f = x[x.index("](") + 2:x.rindex(")")]; f = f if f.startswith("/") else f"{H}/{f}"
             if os.path.exists(f): d.add_picture(f, width=Cm(15)); continue
