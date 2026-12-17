@@ -1,11 +1,13 @@
-"""Bài 8 figures (Clinical Radiology): 300 dpi RGB PNG, from results/*.json only."""
+"""Bài 8 figures (British Journal of Radiology): 600 dpi RGB TIFF + PNG, from results/*.json only."""
 import json, os, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); R = f"{H}/../results"; O = f"{H}/figures"; os.makedirs(O, exist_ok=True)
 W4 = json.load(open(f"{R}/w4_transfer.json")); W5 = json.load(open(f"{R}/w5_recal.json")); W8 = json.load(open(f"{R}/w678.json"))
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
 C = {"cnn": "#1f5aa6", "fmcib": "#c2571a"}; MK = {"cnn": "o", "fmcib": "s"}; HT = {"cnn": "", "fmcib": "///"}; LAB = {"cnn": "CNN", "fmcib": "FMCIB"}
-def save(f, n): f.savefig(f"{O}/{n}", dpi=300, facecolor="white", bbox_inches="tight"); plt.close(f)
+def save(f, n):
+    f.savefig(f"{O}/{n}", dpi=300, facecolor="white", bbox_inches="tight")  # preview PNG
+    f.savefig(f"{O}/fig{n.split('_')[1].split('.')[0]}.tiff", dpi=600, facecolor="white", bbox_inches="tight", pil_kwargs={"compression": "tiff_lzw"}); plt.close(f)  # BJR file
 # Fig 1 forest
 rows = [("R0 conformal (primary)", lambda m: W4[m]["R0_a0.05"]), ("R0-PAC", lambda m: W4[m]["R0PAC_a0.05"]),
         ("R1b known prevalence", lambda m: W5[m]["0.05"]["R1b"]), ("R1c estimated prevalence", lambda m: W5[m]["0.05"]["R1c"]),
@@ -27,14 +29,14 @@ for j, m in enumerate(("cnn", "fmcib")):
     S = W8[m]["R0_a0.05_subgroups"]["size_band"]; r = [100 * S[k]["misses"] / S[k]["n_cancer"] for k in "0123"]
     a.bar(x + (j - .5) * .38, r, .36, color=C[m], hatch=HT[m], edgecolor="white", label=LAB[m])
     for xi, k in zip(x, "0123"): a.text(xi + (j - .5) * .38, r[int(k)] + 1.5, f"{S[k]['misses']}/{S[k]['n_cancer']}", ha="center", va="bottom", fontsize=8, rotation=90, bbox=dict(facecolor="white", edgecolor="none", pad=0.5))
-a.set_ylim(0, 95); a.axhline(5, ls="--", color="k", lw=.8, zorder=0); a.set_xticks(x); a.set_xticklabels(bands); a.set_xlabel("Largest nodule (mm)"); a.set_ylabel("Missed cancer patients (%)"); a.set_title("(a)", loc="left"); a.legend(frameon=False)
+a.set_ylim(0, 95); a.axhline(5, ls="--", color="k", lw=.8, zorder=0); a.set_xticks(x); a.set_xticklabels(bands); a.set_xlabel("Largest nodule (mm)"); a.set_ylabel("Missed cancer patients (%)"); a.set_title("A", loc="left", fontweight="bold"); a.legend(frameon=False)
 cats = ["≤1 year", ">1 year", "No date"]; x = np.arange(3)
 for j, m in enumerate(("cnn", "fmcib")):
     s = W8[m]["R0_a0.05_sensitivity"]; o, t = s["one_year_cancers"], s["excl_no_timing"]; al = W4[m]["R0_a0.05"]
     mis = [o["misses"], t["misses"] - o["misses"], al["misses"] - t["misses"]]; n = [o["n_cancer"], t["n_cancer"] - o["n_cancer"], al["n_cancer"] - t["n_cancer"]]
     r = [100 * p / q for p, q in zip(mis, n)]; b.bar(x + (j - .5) * .38, r, .36, color=C[m], hatch=HT[m], edgecolor="white")
     for xi in range(3): b.text(xi + (j - .5) * .38, r[xi] + 1.5, f"{mis[xi]}/{n[xi]}", ha="center", va="bottom", fontsize=8, rotation=90, bbox=dict(facecolor="white", edgecolor="none", pad=0.5))
-b.set_ylim(0, 52); b.set_xticks(x); b.set_xticklabels(cats); b.set_xlabel("Time from scan to diagnosis"); b.set_title("(b)", loc="left")
+b.set_ylim(0, 52); b.set_xticks(x); b.set_xticklabels(cats); b.set_xlabel("Time from scan to diagnosis"); b.set_title("B", loc="left", fontweight="bold")
 b.axhline(5, ls="--", color="k", lw=.8, zorder=0)
 save(f, "Figure_2.png")
 # Fig 3 learning curves CNN
@@ -45,5 +47,5 @@ for r, lab, st in (("R4_local", "R4 local conformal", "-o"), ("R4_pooled", "R4 p
 a.fill_between(mx, [100 * LC[k]["R4_local"]["miss_p025"] for k in ms], [100 * LC[k]["R4_local"]["miss_p975"] for k in ms], color="C0", alpha=.15, lw=0, label="R4 local, 2.5–97.5th percentile")
 a.axhline(5, ls="--", color="k", lw=.8); b.axhline(100 * W4["cnn"]["oracle_a0.05"]["benign_ruleout"], ls=":", color="k", lw=.8); b.text(mx[-1], 100 * W4["cnn"]["oracle_a0.05"]["benign_ruleout"] + 2, "oracle", ha="right", fontsize=8)
 a.set_xlabel("Local labeled patients (m)"); b.set_xlabel("Local labeled patients (m)"); a.set_ylabel("Mean held-out miss rate (%)"); b.set_ylabel("Mean benign rule-out (%)")
-a.set_title("(a)", loc="left"); b.set_title("(b)", loc="left"); f.legend(*a.get_legend_handles_labels(), frameon=False, fontsize=8, ncol=3, loc="lower center", bbox_to_anchor=(0.5, -0.14))
+a.set_title("A", loc="left", fontweight="bold"); b.set_title("B", loc="left", fontweight="bold"); f.legend(*a.get_legend_handles_labels(), frameon=False, fontsize=8, ncol=3, loc="lower center", bbox_to_anchor=(0.5, -0.14))
 save(f, "Figure_3.png"); print(sorted(os.listdir(O)))

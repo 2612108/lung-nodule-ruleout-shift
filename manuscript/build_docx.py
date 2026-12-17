@@ -1,7 +1,7 @@
-"""Bài 8 (Clinical Radiology). Build the submission Word files from the filled Markdown (run fill_values.py first):
+"""Bài 8 (British Journal of Radiology; Clinical Radiology until 17/12/2026). Build the submission Word files from the filled Markdown (run fill_values.py first):
   out/Manuscript.docx   title and author block, abstract, main text, declarations, references; each table and figure is placed
                         after the paragraph that first cites it (figures also saved as separate files in out/figures)
-  out/Supplementary_material.docx, out/Cover_letter.docx, out/Highlights.docx
+  out/Supplementary_material.docx, out/Cover_letter.docx, out/STARD_checklist.docx
 Times New Roman 12 pt, double spacing, continuous line numbers, page numbers. out/ is git-ignored.
 usage: PYTHONPATH=../pylib ~/paper_fm/venv/bin/python manuscript/build_docx.py"""
 import os, re
@@ -78,7 +78,7 @@ def table(doc, rows, notes, size=9):
         trPr = row._tr.get_or_add_trPr(); cs = OxmlElement("w:cantSplit"); trPr.append(cs)
         if ri == 0: h = OxmlElement("w:tblHeader"); trPr.append(h)
         for c in row.cells:
-            for q in c.paragraphs: q.paragraph_format.keep_with_next = ri < len(tb.rows) - 1
+            for q in c.paragraphs: q.paragraph_format.keep_with_next = ri < len(tb.rows) - 1 and len(tb.rows) <= 15
     for n in notes:
         p = doc.add_paragraph(); p.paragraph_format.line_spacing = 1.0; runs(p, n, 10)
 
@@ -108,15 +108,19 @@ def manuscript():
     for kind, x in blocks(tables.split("\n")):
         if kind == "line" and x.startswith("**Table"): cur = re.match(r"\*\*Table (\d+)", x).group(1); tab[cur] = [x, None]
         elif kind == "table": tab[cur][1] = x
-    fig = {re.match(r"\*\*Fig (\d+)", x).group(1): x for k, x in blocks(legends.split("\n")) if k == "line" and x.startswith("**Fig ")}
+    fig = {}; cur = None  # BJR: caption + "Alt text:" line per figure
+    for k, x in blocks(legends.split("\n")):
+        if k != "line": continue
+        if x.startswith("**Figure "): cur = re.match(r"\*\*Figure (\d+)", x).group(1); fig[cur] = [x]
+        elif cur: fig[cur].append(x)
     done = set()
     def place(d, text):
-        for m in re.finditer(r"(Table|Fig)s?\.? (\d+)", text):
+        for m in re.finditer(r"(Table|Figure)s? (\d+)", text):
             key = m.group(1)[0] + m.group(2)
             if key in done: continue
             done.add(key)
     d = Document(); base(d, spacing=2.0); first = True; in_body = False
-    TOP = ("Abstract", "Introduction", "Materials and methods", "Results", "Discussion", "Declaration of competing interests", "Funding", "Ethics statement", "Data availability", "CRediT authorship contribution statement", "Declaration of generative AI and AI-assisted technologies in the manuscript preparation process")
+    TOP = ("Abstract", "Introduction", "Methods", "Data availability", "Materials and methods", "Results", "Discussion", "Declaration of competing interests", "Funding", "Ethics statement", "Data availability", "CRediT authorship contribution statement", "Declaration of generative AI and AI-assisted technologies in the manuscript preparation process")
     eq_i = 0
     pre_abs = True; skip_decl = False  # Clinical Radiology: blinded manuscript (author block + declarations go to the title page)
     for kind, x in blocks(main.split("\n")):
@@ -143,13 +147,13 @@ def manuscript():
     page_break(d); heading(d, "References", 1)
     for r in [x for x in refs.strip().split("\n") if x.strip()]:
         p = d.add_paragraph(); p.paragraph_format.left_indent = Cm(0.75); p.paragraph_format.first_line_indent = Cm(-0.75); runs(p, r)
-    # Clinical Radiology: tables on separate pages at the end, then figure captions with figures (also supplied as separate files)
+    # BJR: tables at the end of the main text, each on its own page, then figure captions with figures (also supplied as separate files)
     for t in sorted(tab, key=int):
         page_break(d); cap, (rows, notes) = tab[t]; para(d, cap, keep=True); table(d, rows, notes)
+    page_break(d); heading(d, "Figure legends", 1)  # BJR: legends + alt text in the manuscript; image files uploaded separately (fig1.tiff ...)
     for k in sorted(fig, key=int):
-        page_break(d); f = f"{H}/{FIGS[k]}"
-        d.add_picture(f, width=Cm(16)); d.paragraphs[-1].paragraph_format.keep_with_next = True; d.paragraphs[-1].paragraph_format.line_spacing = 1.0
-        para(d, fig[k])
+        for x in fig[k]: para(d, x)
+        para(d, "")
     if os.path.exists(f"{H}/biographies_src.md"):
         page_break(d)
         for kind, x in blocks(open(f"{H}/biographies_src.md").read().split("\n")):
@@ -158,7 +162,7 @@ def manuscript():
     d.save(f"{OUT}/Manuscript.docx")
     os.makedirs(f"{OUT}/figures", exist_ok=True)
     import shutil
-    for k, f in FIGS.items(): shutil.copy(f"{H}/{f}", f"{OUT}/figures/Figure_{k}.png")
+    for k, f in FIGS.items(): shutil.copy(f"{H}/figures/fig{k}.tiff", f"{OUT}/figures/fig{k}.tiff"); shutil.copy(f"{H}/{f}", f"{OUT}/figures/fig{k}_preview.png")
 
 
 def simple(src, dst, spacing=1.5, size=None):
@@ -178,4 +182,4 @@ def simple(src, dst, spacing=1.5, size=None):
 
 if __name__ == "__main__":
     manuscript(); simple("supplement_filled.md", "Supplementary_material.docx")
-    simple("cover_letter_filled.md", "Cover_letter.docx", 1.15); simple("highlights_filled.md", "Highlights.docx", 1.5); print("built", sorted(os.listdir(OUT)))
+    simple("cover_letter_filled.md", "Cover_letter.docx", 1.15); simple("stard_src.md", "STARD_checklist.docx", 1.15, size=9); print("built", sorted(os.listdir(OUT)))
