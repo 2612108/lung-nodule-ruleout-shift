@@ -4,11 +4,13 @@ from scipy.stats import binomtest
 H = os.path.dirname(os.path.abspath(__file__)); R = f"{H}/../results"
 W4 = json.load(open(f"{R}/w4_transfer.json")); W5 = json.load(open(f"{R}/w5_recal.json")); W8 = json.load(open(f"{R}/w678.json"))
 WB = json.load(open(f"{R}/w5b_r5a.json")); AS = json.load(open(f"{R}/assemble.json")); REFS = json.load(open(f"{H}/refs.json"))
-FIX = {"BJR 2022": "Br J Radiol 2022", "Ann. Statist.": "Ann Stat", "Ann. Appl. Stat.": "Ann Appl Stat", "The British Journal of Radiology": "Br J Radiol", "British Journal of Radiology": "Br J Radiol", "Clinical Radiology": "Clin Radiol", "Foundations and Trends® in Machine Learning": "Found Trends Mach Learn", "CLOPPER CJ, PEARSON ES. THE USE OF CONFIDENCE OR FIDUCIAL LIMITS ILLUSTRATED IN THE CASE OF THE BINOMIAL": "Clopper CJ, Pearson ES. The use of confidence or fiducial limits illustrated in the case of the binomial", "TUSHAR FI": "Tushar FI", "W. Wille MM": "Wille MMW", "CHEST 2": "Chest 2", "Clin Radiol 2022;77:e2": "Clin Radiol 2022;77:e2 [abstract]", "Radiology: Artificial Intelligence": "Radiol Artif Intell", "Journal of Clinical Epidemiology": "J Clin Epidemiol", "Neural Computation": "Neural Comput", "The Clinician and Dataset Shift in Artificial Intelligence. N Engl J Med": "The clinician and dataset shift in artificial intelligence [letter]. N Engl J Med"}
+FIX = {"BJR 2022": "Br J Radiol 2022", "BMJ 2015. https://doi.org/10.1136/bmj.h5527": "BMJ 2015;351:h5527. https://doi.org/10.1136/bmj.h5527", "Ann. Statist.": "Ann Stat", "Ann. Appl. Stat.": "Ann Appl Stat", "The British Journal of Radiology": "Br J Radiol", "British Journal of Radiology": "Br J Radiol", "Clinical Radiology": "Clin Radiol", "Foundations and Trends® in Machine Learning": "Found Trends Mach Learn", "CLOPPER CJ, PEARSON ES. THE USE OF CONFIDENCE OR FIDUCIAL LIMITS ILLUSTRATED IN THE CASE OF THE BINOMIAL": "Clopper CJ, Pearson ES. The use of confidence or fiducial limits illustrated in the case of the binomial", "TUSHAR FI": "Tushar FI", "W. Wille MM": "Wille MMW", "CHEST 2": "Chest 2", "Clin Radiol 2022;77:e2": "Clin Radiol 2022;77:e2 [abstract]", "Radiology: Artificial Intelligence": "Radiol Artif Intell", "Journal of Clinical Epidemiology": "J Clin Epidemiol", "Neural Computation": "Neural Comput", "The Clinician and Dataset Shift in Artificial Intelligence. N Engl J Med": "The clinician and dataset shift in artificial intelligence [letter]. N Engl J Med"}
 for _k in REFS:
     for _a, _b in FIX.items(): REFS[_k] = REFS[_k].replace(_a, _b)
-def pc(x, nd=1): return f"{100 * x:.{nd}f}%"
-def pcn(x, nd=1): return f"{100 * x:.{nd}f}"
+from decimal import Decimal, ROUND_HALF_UP
+def _r(v, nd): return str(Decimal(repr(v)).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP))
+def pc(x, nd=1): return f"{_r(100 * x, nd)}%"
+def pcn(x, nd=1): return _r(100 * x, nd)
 def ci(c): return f"{pcn(c[0])}–{pcn(c[1])}%"
 def mr(d): return f"{d['misses']}/{d.get('n_cancer', 144)} ({pc(d['miss_rate'])}; 95% CI: {ci(d['miss_ci'])})"
 def mrs(d): return f"{d['misses']} ({pc(d['miss_rate'])})"
@@ -119,6 +121,14 @@ for mo, k in (("cnn", "c"), ("fmcib", "f")):
 x = W17["thick2mm_cnn"]; V["thick"] = f"{x['misses']} ({pc(x['misses']/144)})"; V["thickauc"] = f"{x['auc']:.2f}"
 for mo, k in (("cnn", "c"), ("fmcib", "f")):
     for v_, d in W8[mo]["R0_a0.05_subgroups"]["lungrads_version"].items(): V[f"{k}lrv{v_.replace('.', '')}"] = f"{d['misses']}/{d['n_cancer']} ({pc(d['miss_rate'])})"
+
+W16 = json.load(open(f"{R}/w16_outcome_defs.json"))  # post hoc (mock review 17/12): three outcome definitions
+for r_ in W16:
+    for o_ in ("all", "dated", "within_1y"):
+        q_ = W16[r_][o_]; V[f"od_{r_}_{o_}"] = f"{q_['misses']}/{q_['n']} ({pc(q_['rate'])}; {ci(q_['ci'])})"
+    b_ = W16[r_]["benign_ruleout"]; V[f"od_{r_}_ben"] = f"{b_['k']}/{b_['n']} ({pc(b_['rate'])}; {ci(b_['ci'])})"
+V["npv_cnn"] = pc(W4["cnn"]["R0_a0.05"]["npv"]); V["npv_fm"] = pc(W4["fmcib"]["R0_a0.05"]["npv"])
+
 def fill(t):
     def sub(mt):
         k = mt.group(1)

@@ -2,6 +2,10 @@
 
 Transfer of artificial intelligence rule-out thresholds for lung nodules between two screening cohorts: a prespecified external test
 
+## CNN training details
+
+The CNN was trained with class-weighted cross-entropy, batch size 32, AdamW (learning rate 0.001), and 60 epochs with a cosine schedule. Augmentation used random flips and 90° rotations. Patches were centred on the LUNA25 nodule coordinates and on the centre of the DLCS annotation box.
+
 **Table S1** Missed cancer patients by subgroup for the primary threshold (R0, α = 5%) on DLCS.
 
 | Subgroup | CNN misses | FMCIB misses |
@@ -60,11 +64,11 @@ Misses are number (percentage of 144 cancer patients); rule-out is among 722 ben
 |---|---|
 | Title and abstract identify development and external test of a rule-out threshold | Title, Abstract |
 | Background, objectives, and prespecified hypotheses | Introduction; Methods, Study design and protocol |
-| Data sources, eligibility, dates, and patient flow | Methods, Data; Table 1 |
+| Data sources, eligibility, and patient flow | Methods, Data; Table 1 |
 | Outcome definitions and timing | Methods, Data; Results, Where the misses occurred |
 | Predictors and image input (patch, model inputs) | Methods, Models |
 | Model architecture, training, and selection | Methods, Models |
-| Sample size and power | Methods, Data; Discussion, limitations |
+| Sample size and power | Methods, Statistical analysis; Discussion, limitations |
 | Missing data | No missing scores; undated cancers analysed separately |
 | Threshold selection and procedures | Methods, Rule-out procedures |
 | Performance measures and uncertainty | Methods, Statistical analysis |
@@ -87,7 +91,7 @@ Misses are number (percentage of 144 cancer patients); rule-out is among 722 ben
 | R5a probe retraining (pooled weight 1 and 5, penalised) | Amendment before analysis |
 | Ensemble-matched re-scoring (fold-specific and single-checkpoint) | Prespecified as decision D4; single-checkpoint analysis post hoc |
 | Automatic size on DLCS and size × timing table | Post hoc (internal review) |
-| Patch-centreing jitter, 2-mm slab simulation, largest-nodule aggregation, size-only score, beta-binomial test, bootstrap re-selection | Post hoc (internal review) |
+| Patch-centring jitter, 2-mm slab simulation, largest-nodule aggregation, size-only score, beta-binomial test, bootstrap re-selection | Post hoc (internal review) |
 | Combined Lung-RADS and model rule; Lung-RADS ≥3 subgroup | Post hoc (internal review) |
 | 7.5% tolerance for local draws; AUC confidence intervals | Post hoc |
 
