@@ -27,6 +27,7 @@ Manuscript.pdf và Supplementary_material.docx chỉ dùng để xem, không c�
 - **AI use:** đã khai trong bài (Methods và mục Declaration of AI use), trong Title page và trong cover letter: Claude Opus 5.5 (Anthropic) hỗ trợ mã phân tích, soạn và sửa văn bản; tác giả kiểm tra toàn bộ.
 - **Related manuscripts:** các bài khác của nhóm đang phản biện ở tạp chí khác có dùng chung dữ liệu công khai (LUNA25, DLCS); đã khai trong cover letter, không trùng kết quả.
 - **Suggested reviewers:** optional.
+- **Short title (≤70 ký tự):** Artificial intelligence lung nodule rule-out across screening cohorts
 - **Keywords:** copy from the Title page.
 
 ## Lưu ý
